@@ -53,19 +53,31 @@
       overflow: hidden;
     }
 
-    /* TV remote / D-pad & keyboard focus clarity */
-    button:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-visible {
+    button:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-visible, select:focus-visible {
       outline: 2px solid #818cf8;
       outline-offset: 2px;
     }
 
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #2a3048; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #3b4466; }
 
-    /* Animated gradient presets for banners & avatars */
+    /* Smooth collapsible sidebar on all devices */
+    #sidebar {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+    }
+    @media (min-width: 1024px) {
+      #sidebar.sidebar-collapsed {
+        width: 0 !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        border-right-width: 0 !important;
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
     @keyframes gradShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -130,7 +142,7 @@
           <i data-lucide="messages-square" class="w-8 h-8 text-white"></i>
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight text-white">PulseChat</h1>
-        <p class="text-sm text-slate-400 mt-1.5">Public Group Chat, Private DMs, Voice Lounge, Music &amp; Animated Profiles</p>
+        <p class="text-sm text-slate-400 mt-1.5">Real-Time Multi-Account Public Group Chat, Private DMs, Voice &amp; Saved Profiles</p>
       </div>
 
       <div class="mt-7 space-y-3">
@@ -146,28 +158,28 @@
 
         <div class="flex items-center gap-2 text-xs text-slate-500 pt-1">
           <span class="flex-1 h-px bg-surface-700"></span>
-          <span>Live Multi-User Sync (Optional)</span>
+          <span>Live Cloud Chat Built-In</span>
           <span class="flex-1 h-px bg-surface-700"></span>
         </div>
 
         <button id="btn-open-firebase-from-login" type="button" class="w-full flex items-center justify-center gap-2 bg-surface-800 hover:bg-surface-700 text-slate-300 text-xs font-medium py-2.5 px-4 rounded-xl border border-surface-700 transition">
-          <i data-lucide="cloud" class="w-4 h-4 text-amber-400"></i>
-          <span id="login-mode-label">Connect Firebase for Real Multi-User Chat</span>
+          <i data-lucide="cloud" class="w-4 h-4 text-emerald-400"></i>
+          <span id="login-mode-label">Cloud Sync Active • Optional Custom Firebase</span>
         </button>
       </div>
 
       <div class="mt-6 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-400">
         <div class="bg-surface-850 border border-surface-800 rounded-xl p-2.5">
           <i data-lucide="globe" class="w-4 h-4 text-brand-400 mx-auto mb-1"></i>
-          Public &amp; DM
+          Live Public
         </div>
         <div class="bg-surface-850 border border-surface-800 rounded-xl p-2.5">
           <i data-lucide="film" class="w-4 h-4 text-pink-400 mx-auto mb-1"></i>
-          GIF/Video PFP
+          Saved GIF/Vid
         </div>
         <div class="bg-surface-850 border border-surface-800 rounded-xl p-2.5">
-          <i data-lucide="monitor-smartphone" class="w-4 h-4 text-emerald-400 mx-auto mb-1"></i>
-          Mobile/PC/TV
+          <i data-lucide="mic" class="w-4 h-4 text-emerald-400 mx-auto mb-1"></i>
+          Live Voice
         </div>
       </div>
     </div>
@@ -176,7 +188,6 @@
   <!-- ==================== 2. ONBOARDING PROFILE SETUP ==================== -->
   <section id="screen-onboarding" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-surface-950/95 backdrop-blur-md overflow-y-auto">
     <div class="w-full max-w-lg bg-surface-900 border border-surface-700 rounded-3xl overflow-hidden shadow-2xl my-auto">
-      <!-- Clickable Live Banner Preview -->
       <div id="ob-banner-clickzone" role="button" tabindex="0" title="Click anywhere to change banner (Photo, GIF, or Video)" class="relative h-36 sm:h-40 w-full bg-surface-800 overflow-hidden group cursor-pointer">
         <div id="ob-banner-preview" class="w-full h-full anim-grad-1 pointer-events-none"></div>
         <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
@@ -193,7 +204,6 @@
       </div>
 
       <div class="px-5 sm:px-6 pb-6">
-        <!-- Clickable Live Avatar Preview overlapping banner -->
         <div class="relative -mt-12 mb-4 flex items-end justify-between">
           <div id="ob-avatar-clickzone" role="button" tabindex="0" title="Click to upload Photo, GIF, or 2-3s Video" class="relative cursor-pointer group">
             <div id="ob-avatar-preview" class="w-24 h-24 rounded-full border-4 border-surface-900 bg-surface-800 overflow-hidden flex items-center justify-center shadow-xl anim-grad-3 text-2xl font-bold text-white">
@@ -205,7 +215,7 @@
             <input id="ob-avatar-input" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" />
           </div>
           <span class="text-[11px] text-slate-400 bg-surface-850 px-2.5 py-1 rounded-full border border-surface-700">
-            Photo, GIF &amp; 2–3s Video
+            Saved Permanently on Refresh
           </span>
         </div>
 
@@ -226,7 +236,6 @@
             <textarea id="ob-bio" rows="2" maxlength="140" placeholder="Write something about yourself..." class="w-full bg-surface-850 border border-surface-700 focus:border-brand-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none resize-none transition"></textarea>
           </div>
 
-          <!-- Quick Animated Banner Presets -->
           <div>
             <span class="block text-xs font-semibold text-slate-300 mb-1.5">Or Pick an Animated Banner Theme</span>
             <div class="grid grid-cols-4 gap-2">
@@ -252,33 +261,32 @@
     <!-- Mobile / Tablet Sidebar Overlay -->
     <div id="mobile-overlay" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden backdrop-blur-xs"></div>
 
-    <!-- LEFT SIDEBAR (Auto-scales on Mobile, Tablet, PC, TV) -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[82vw] max-w-xs lg:w-72 2xl:w-80 bg-surface-900 border-r border-surface-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
-      <!-- Brand Header -->
-      <div class="h-14 px-4 border-b border-surface-800 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl anim-grad-1 flex items-center justify-center">
+    <!-- SLIDEABLE LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[82vw] max-w-xs lg:w-72 2xl:w-80 bg-surface-900 border-r border-surface-800 flex flex-col transform -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="h-14 px-3.5 border-b border-surface-800 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl anim-grad-1 flex items-center justify-center shrink-0">
             <i data-lucide="messages-square" class="w-4 h-4 text-white"></i>
           </div>
-          <div>
-            <span class="font-bold text-sm text-white block leading-none">PulseChat</span>
-            <span id="sync-status-badge" class="text-[10px] text-emerald-400 font-medium">● Ready</span>
+          <div class="min-w-0">
+            <span class="font-bold text-sm text-white block leading-none truncate">PulseChat</span>
+            <span id="sync-status-badge" class="text-[10px] text-emerald-400 font-medium">● Cloud Live</span>
           </div>
         </div>
-        <div class="flex items-center gap-1">
+        <div class="flex items-center gap-1 shrink-0">
           <button id="btn-invite-open" type="button" title="Invite Friends" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-surface-800 transition">
             <i data-lucide="user-plus" class="w-4 h-4"></i>
           </button>
-          <button id="btn-firebase-open" type="button" title="Firebase Live Sync" class="p-2 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-surface-800 transition">
+          <button id="btn-firebase-open" type="button" title="Custom Firebase Config" class="p-2 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-surface-800 transition">
             <i data-lucide="cloud" class="w-4 h-4"></i>
           </button>
-          <button id="btn-close-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-surface-800" aria-label="Close menu">
-            <i data-lucide="x" class="w-4 h-4"></i>
+          <button id="btn-slide-hide-sidebar" type="button" title="Slide Sidebar Away" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-surface-800 transition">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- Sidebar Mode Tabs: Chats | Friends -->
+      <!-- Sidebar Mode Tabs -->
       <div class="p-3 pb-2 shrink-0">
         <div class="grid grid-cols-2 bg-surface-950 p-1 rounded-xl border border-surface-800">
           <button id="tab-chats" type="button" class="py-1.5 text-xs font-semibold rounded-lg bg-brand-500 text-white transition">Chats</button>
@@ -289,13 +297,12 @@
         </div>
       </div>
 
-      <!-- TAB 1: CHATS LIST (Public + Private DMs) -->
+      <!-- TAB 1: CHATS LIST -->
       <div id="panel-chats" class="flex-1 overflow-y-auto px-3 pb-3 space-y-4">
-        <!-- Public Group Section -->
         <div>
           <div class="px-2 mb-1.5 flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Public Group</span>
-            <span class="text-[10px] text-emerald-400 font-medium">Open to all</span>
+            <span class="text-[10px] text-emerald-400 font-medium">All Accounts</span>
           </div>
           <button id="btn-select-public" type="button" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-brand-500/20 border border-brand-500/50 text-left transition hover:bg-brand-500/25">
             <div class="w-10 h-10 rounded-xl anim-grad-1 flex items-center justify-center shrink-0">
@@ -304,14 +311,13 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-1">
                 <span class="font-semibold text-sm text-white truncate"># Global Lounge</span>
-                <span id="public-online-count" class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-medium shrink-0">1 online</span>
+                <span id="public-online-count" class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-medium shrink-0">Live</span>
               </div>
-              <p id="public-last-msg" class="text-xs text-slate-400 truncate mt-0.5">Everyone can chat here</p>
+              <p id="public-last-msg" class="text-xs text-slate-400 truncate mt-0.5">Everyone sees messages here</p>
             </div>
           </button>
         </div>
 
-        <!-- Private DMs Section -->
         <div>
           <div class="px-2 mb-1.5 flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Private Chats (DM)</span>
@@ -321,7 +327,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: FRIENDS & DISCOVER (Follow / Unfollow / Invite) -->
+      <!-- TAB 2: FRIENDS & DISCOVER -->
       <div id="panel-friends" class="hidden flex-1 overflow-y-auto px-3 pb-3 space-y-3">
         <div class="relative">
           <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -334,7 +340,7 @@
         <div id="friends-list" class="space-y-2"></div>
       </div>
 
-      <!-- Current User Mini Profile Footer + Device Layout Badge -->
+      <!-- Current User Mini Profile Footer -->
       <div class="p-3 border-t border-surface-800 bg-surface-950/60 shrink-0 space-y-2">
         <div class="flex items-center gap-2">
           <button id="btn-my-profile" type="button" class="flex items-center gap-2.5 flex-1 min-w-0 text-left hover:bg-surface-800/70 p-1.5 rounded-xl transition">
@@ -347,7 +353,7 @@
               <div class="text-[10px] text-slate-400 truncate">Edit Profile &amp; Banner</div>
             </div>
           </button>
-          <button id="btn-logout" type="button" title="Sign Out" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-surface-800 transition">
+          <button id="btn-logout" type="button" title="Switch Account / Sign Out" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-surface-800 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
@@ -364,11 +370,11 @@
     <!-- MAIN CHAT WORKSPACE -->
     <main class="flex-1 flex flex-col min-w-0 bg-surface-950 h-full">
 
-      <!-- Top Chat Header (Includes dedicated My Profile button right next to # Global Lounge!) -->
+      <!-- Top Chat Header -->
       <header class="h-14 sm:h-15 px-2.5 sm:px-5 border-b border-surface-800 bg-surface-900/85 backdrop-blur-md flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-          <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-surface-800 shrink-0" aria-label="Open menu">
-            <i data-lucide="menu" class="w-5 h-5"></i>
+          <button id="btn-toggle-sidebar" type="button" title="Toggle Sidebar" class="p-2 rounded-xl bg-surface-800 hover:bg-surface-700 text-slate-200 transition shrink-0" aria-label="Toggle sidebar">
+            <i id="sidebar-toggle-icon" data-lucide="panel-left" class="w-4 h-4"></i>
           </button>
           <div id="chat-header-avatar" class="w-9 h-9 rounded-xl overflow-hidden shrink-0 flex items-center justify-center anim-grad-1">
             <i data-lucide="globe" class="w-4 h-4 text-white"></i>
@@ -378,11 +384,11 @@
               <h2 id="chat-header-title" class="font-bold text-sm sm:text-base text-white truncate"># Global Lounge</h2>
               <span id="chat-type-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-400 shrink-0">PUBLIC</span>
             </div>
-            <p id="chat-header-subtitle" class="text-[11px] text-slate-400 truncate hidden xs:block sm:block">Public room • Invite friends &amp; chat live</p>
+            <p id="chat-header-subtitle" class="text-[11px] text-slate-400 truncate hidden sm:block">Live cross-account public room</p>
           </div>
         </div>
 
-        <!-- Header Actions: Search + Peer Profile (DM) + MY PROFILE BUTTON + Live Voice -->
+        <!-- Header Actions -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="btn-toggle-search" type="button" title="Search Messages" class="p-2 rounded-xl bg-surface-800 hover:bg-surface-700 text-slate-300 transition">
             <i data-lucide="search" class="w-4 h-4"></i>
@@ -393,7 +399,6 @@
             <span class="hidden md:inline">Friend</span>
           </button>
 
-          <!-- Dedicated My Profile Button right in Header -->
           <button id="btn-header-my-profile" type="button" title="Open My Profile & Change Banner" class="flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-xl bg-surface-800 hover:bg-surface-700 border border-surface-700 text-xs font-semibold text-white transition">
             <div id="header-my-avatar" class="w-6 h-6 rounded-full overflow-hidden shrink-0"></div>
             <span class="hidden sm:inline">My Profile</span>
@@ -415,7 +420,7 @@
         </button>
       </div>
 
-      <!-- LIVE VOICE CHAT LOUNGE BAR (Collapsible when joined) -->
+      <!-- LIVE VOICE CHAT LOUNGE BAR -->
       <div id="voice-room-bar" class="hidden bg-surface-900 border-b border-emerald-500/30 px-3 sm:px-5 py-2.5 shrink-0">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-3 min-w-0">
@@ -433,6 +438,10 @@
                 <div id="voice-meter-fill" class="h-full bg-emerald-400 w-0 transition-all duration-75"></div>
               </div>
             </div>
+            <button id="btn-voice-monitor" type="button" title="Hear your own mic to test audio" class="px-2.5 py-1.5 rounded-lg bg-surface-800 hover:bg-surface-700 text-slate-300 text-xs font-medium flex items-center gap-1 transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span id="voice-monitor-text" class="hidden sm:inline">Test Mic</span>
+            </button>
             <button id="btn-voice-mute" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <i id="voice-mute-icon" data-lucide="mic" class="w-3.5 h-3.5"></i>
               <span id="voice-mute-text">Mic On</span>
@@ -484,32 +493,26 @@
       <!-- CHAT COMPOSER BAR -->
       <footer class="p-2.5 sm:px-5 sm:py-3 border-t border-surface-800 bg-surface-900/95 shrink-0">
         <form id="form-message" class="flex items-center gap-1.5 sm:gap-2 max-w-5xl mx-auto">
-          <!-- Photo Upload -->
           <label for="chat-photo-input" title="Send Photo or GIF" class="p-2.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-slate-300 hover:text-sky-400 cursor-pointer border border-surface-700/80 transition shrink-0">
             <i data-lucide="image" class="w-4 h-4"></i>
           </label>
           <input id="chat-photo-input" type="file" accept="image/*" class="hidden" />
 
-          <!-- Music Upload -->
           <label for="chat-music-input" title="Send Music / Audio File" class="p-2.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-slate-300 hover:text-pink-400 cursor-pointer border border-surface-700/80 transition shrink-0">
             <i data-lucide="music" class="w-4 h-4"></i>
           </label>
           <input id="chat-music-input" type="file" accept="audio/*" class="hidden" />
 
-          <!-- Emoji Toggle -->
           <button id="btn-emoji-toggle" type="button" title="Emoji Picker" class="p-2.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-slate-300 hover:text-amber-400 border border-surface-700/80 transition shrink-0">
             <i data-lucide="smile" class="w-4 h-4"></i>
           </button>
 
-          <!-- Text Input -->
           <input id="chat-text-input" type="text" autocomplete="off" placeholder="Message # Global Lounge..." class="flex-1 min-w-0 bg-surface-850 border border-surface-700 focus:border-brand-500 rounded-xl px-3 sm:px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
 
-          <!-- Mic Voice Message Button -->
           <button id="btn-mic-record" type="button" title="Record Voice Message" class="p-2.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-slate-300 hover:text-emerald-400 border border-surface-700/80 transition shrink-0">
             <i data-lucide="mic" class="w-4 h-4"></i>
           </button>
 
-          <!-- Send Button -->
           <button type="submit" title="Send Message" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 active:scale-95 text-white font-semibold text-sm flex items-center gap-1.5 transition shadow-md shadow-brand-500/20 shrink-0">
             <i data-lucide="send" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Send</span>
@@ -522,10 +525,8 @@
   <!-- ==================== MODAL: USER PROFILE VIEW / EDIT ==================== -->
   <div id="modal-profile" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
     <div class="w-full max-w-md bg-surface-900 border border-surface-700 rounded-3xl overflow-hidden shadow-2xl my-auto">
-      <!-- Clickable Banner Area (Fixes banner click!) -->
       <div id="mp-banner-clickzone" class="relative h-36 sm:h-40 bg-surface-800 overflow-hidden group">
         <div id="mp-banner" class="w-full h-full pointer-events-none"></div>
-        <!-- Hover/Tap overlay shown only when editing own profile -->
         <div id="mp-banner-overlay" class="hidden absolute inset-0 bg-black/35 group-hover:bg-black/50 transition items-center justify-center pointer-events-none">
           <span class="bg-black/75 text-white text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow-lg">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
@@ -540,7 +541,6 @@
 
       <div class="px-5 sm:px-6 pb-6">
         <div class="relative -mt-12 mb-3 flex items-end justify-between">
-          <!-- Clickable Avatar Area -->
           <div id="mp-avatar-clickzone" class="relative group">
             <div id="mp-avatar" class="w-24 h-24 rounded-full border-4 border-surface-900 overflow-hidden bg-surface-800 shadow-xl"></div>
             <div id="mp-edit-avatar-btn" class="hidden absolute bottom-0 right-0 w-8 h-8 rounded-full bg-brand-500 group-hover:bg-brand-600 text-white items-center justify-center border-2 border-surface-900 pointer-events-none shadow-lg">
@@ -551,7 +551,6 @@
           <div id="mp-action-buttons" class="flex items-center gap-2"></div>
         </div>
 
-        <!-- Read-only info (for other users) -->
         <div id="mp-readonly-view">
           <h3 id="mp-name" class="text-lg font-bold text-white"></h3>
           <p id="mp-handle" class="text-xs text-slate-400"></p>
@@ -562,7 +561,6 @@
           </div>
         </div>
 
-        <!-- Edit form (for current user) -->
         <form id="mp-edit-form" class="hidden space-y-3.5 mt-2">
           <div class="flex items-center justify-between gap-2">
             <button id="btn-mp-trigger-banner" type="button" class="flex-1 py-2 px-3 rounded-xl bg-surface-850 hover:bg-surface-800 border border-surface-700 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition">
@@ -575,7 +573,6 @@
             </button>
           </div>
 
-          <!-- Quick Animated Banner Presets inside Profile Edit -->
           <div>
             <span class="block text-[11px] font-semibold text-slate-400 mb-1.5">Quick Animated Banner Themes</span>
             <div class="grid grid-cols-4 gap-2">
@@ -659,20 +656,20 @@
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2">
           <i data-lucide="cloud" class="w-5 h-5 text-amber-400"></i>
-          <h3 class="font-bold text-white text-base">Firebase Live Mode (Optional)</h3>
+          <h3 class="font-bold text-white text-base">Custom Firebase Sync (Optional)</h3>
         </div>
         <button id="btn-close-firebase-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surface-800">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <p class="text-xs text-slate-400 leading-relaxed mb-3">
-        GitHub Pages hosts static websites. To let real friends join from different phones/PCs with live sync, paste your free Firebase Web App config JSON below.
+        Live multi-account chat already works automatically via Cloud Relay! Optionally paste your own Firebase Realtime Database config below for unlimited permanent history.
       </p>
       <form id="form-firebase-config" class="space-y-3">
-        <textarea id="firebase-config-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","databaseURL":"..."}' class="w-full bg-surface-950 border border-surface-700 focus:border-amber-400 rounded-xl p-3 text-xs font-mono text-slate-200 outline-none resize-none"></textarea>
+        <textarea id="firebase-config-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","databaseURL":"https://your-app-default-rtdb.firebaseio.com"}' class="w-full bg-surface-950 border border-surface-700 focus:border-amber-400 rounded-xl p-3 text-xs font-mono text-slate-200 outline-none resize-none"></textarea>
         <div class="flex items-center gap-2">
-          <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">Save Config</button>
-          <button id="btn-clear-firebase" type="button" class="px-3.5 py-2.5 rounded-xl bg-surface-800 hover:bg-surface-700 text-slate-300 text-xs font-semibold transition">Clear</button>
+          <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">Save &amp; Connect</button>
+          <button id="btn-clear-firebase" type="button" class="px-3.5 py-2.5 rounded-xl bg-surface-800 hover:bg-surface-700 text-slate-300 text-xs font-semibold transition">Use Built-in Cloud</button>
         </div>
       </form>
     </div>
@@ -690,6 +687,10 @@
     (function () {
       'use strict';
 
+      // Built-in Zero-Config Real-Time Cloud Relay Topic (works across different phones, PCs, Incognito & accounts!)
+      const CLOUD_RELAY_TOPIC = 'pulsechat_hemant722_live_room_v1';
+      const CLOUD_RELAY_URL = `https://ntfy.sh/${CLOUD_RELAY_TOPIC}`;
+
       // ---------- SAFE STORAGE ----------
       const storage = {
         get(key) {
@@ -703,30 +704,393 @@
         }
       };
 
+      // ---------- INDEXEDDB + DATAURL DUAL MEDIA STORE (NEVER LOST ON REFRESH!) ----------
+      const mediaCache = new Map();
+      let idbPromise = null;
+
+      function openMediaDB() {
+        if (idbPromise) return idbPromise;
+        idbPromise = new Promise((resolve) => {
+          try {
+            if (!window.indexedDB) { resolve(null); return; }
+            const req = indexedDB.open('PulseChatMediaDB_v4', 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('files')) db.createObjectStore('files');
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        return idbPromise;
+      }
+
+      async function saveMediaBlob(key, blob) {
+        const url = URL.createObjectURL(blob);
+        mediaCache.set(key, url);
+        try {
+          const db = await openMediaDB();
+          if (!db) return url;
+          await new Promise((resolve) => {
+            const tx = db.transaction('files', 'readwrite');
+            tx.objectStore('files').put(blob, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch (e) {}
+        return url;
+      }
+
+      async function loadMediaBlobUrl(key) {
+        if (!key) return null;
+        if (mediaCache.has(key)) return mediaCache.get(key);
+        try {
+          const db = await openMediaDB();
+          if (!db) return null;
+          const blob = await new Promise((resolve) => {
+            const tx = db.transaction('files', 'readonly');
+            const req = tx.objectStore('files').get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+          if (blob) {
+            const url = URL.createObjectURL(blob);
+            mediaCache.set(key, url);
+            return url;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      // Generate small compressed dataURL thumbnail for cross-device avatars & localStorage backup
+      function createImageDataUrl(file, maxSize = 128, quality = 0.72) {
+        return new Promise((resolve) => {
+          if (!file || !file.type.startsWith('image/')) { resolve(''); return; }
+          // Keep animated GIFs intact if small (< 450KB)
+          if (file.type === 'image/gif' && file.size < 450000) {
+            const reader = new FileReader();
+            reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+            reader.onerror = () => resolve('');
+            reader.readAsDataURL(file);
+            return;
+          }
+          const img = new Image();
+          const tmpUrl = URL.createObjectURL(file);
+          img.onload = () => {
+            try {
+              const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const c = document.createElement('canvas');
+              c.width = w;
+              c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              const out = c.toDataURL('image/jpeg', quality);
+              URL.revokeObjectURL(tmpUrl);
+              resolve(out);
+            } catch (e) {
+              URL.revokeObjectURL(tmpUrl);
+              resolve('');
+            }
+          };
+          img.onerror = () => { URL.revokeObjectURL(tmpUrl); resolve(''); };
+          img.src = tmpUrl;
+        });
+      }
+
+      async function hydrateAllSavedMedia() {
+        const keys = new Set();
+        if (state.me) {
+          if (state.me.avatarMediaKey) keys.add(state.me.avatarMediaKey);
+          if (state.me.bannerMediaKey) keys.add(state.me.bannerMediaKey);
+        }
+        Object.values(state.messages).forEach((list) => {
+          (list || []).forEach((m) => { if (m.mediaKey) keys.add(m.mediaKey); });
+        });
+        await Promise.all(Array.from(keys).map((k) => loadMediaBlobUrl(k)));
+
+        if (state.me) {
+          if (state.me.avatarMediaKey && mediaCache.has(state.me.avatarMediaKey)) {
+            state.me.avatarValue = mediaCache.get(state.me.avatarMediaKey);
+          } else if (state.me.avatarFallbackData && state.me.avatarType === 'image') {
+            state.me.avatarValue = state.me.avatarFallbackData;
+          }
+          if (state.me.bannerMediaKey && mediaCache.has(state.me.bannerMediaKey)) {
+            state.me.bannerValue = mediaCache.get(state.me.bannerMediaKey);
+          } else if (state.me.bannerFallbackData && state.me.bannerType === 'image') {
+            state.me.bannerValue = state.me.bannerFallbackData;
+          }
+        }
+        Object.values(state.messages).forEach((list) => {
+          (list || []).forEach((m) => {
+            if (m.mediaKey && mediaCache.has(m.mediaKey)) {
+              m.mediaUrl = mediaCache.get(m.mediaKey);
+            }
+          });
+        });
+      }
+
+      // ---------- REAL-TIME MULTI-ACCOUNT CLOUD + CROSS-TAB SYNC ----------
+      let liveChannel = null;
+      try {
+        if ('BroadcastChannel' in window) {
+          liveChannel = new BroadcastChannel('pulsechat_live_sync_v4');
+        }
+      } catch (e) {}
+
+      let cloudPollTimer = null;
+      let lastCloudUnixTs = 0;
+
+      function broadcastLocalUpdate() {
+        if (liveChannel) {
+          try { liveChannel.postMessage({ ts: Date.now() }); } catch (e) {}
+        }
+      }
+
+      function upsertRemoteUser(senderId, senderName, senderHandle, senderBio, senderAvatarThumb) {
+        if (!senderId || (state.me && senderId === state.me.id)) return;
+        const existing = state.users[senderId];
+        if (!existing) {
+          const grads = ['anim-grad-1', 'anim-grad-2', 'anim-grad-3', 'anim-grad-4'];
+          const grad = grads[Math.abs(senderId.split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % grads.length];
+          state.users[senderId] = {
+            id: senderId,
+            name: senderName || 'Member',
+            handle: senderHandle || ('@' + (senderName || 'member').toLowerCase().replace(/[^a-z0-9_]/g, '')),
+            bio: senderBio || 'PulseChat Member',
+            avatarType: senderAvatarThumb ? 'image' : 'gradient',
+            avatarValue: senderAvatarThumb || grad,
+            bannerType: 'gradient',
+            bannerValue: grad,
+            online: true,
+            following: false,
+            followers: 1,
+            followingCount: 1
+          };
+        } else {
+          if (senderName) existing.name = senderName;
+          if (senderBio) existing.bio = senderBio;
+          if (senderAvatarThumb) {
+            existing.avatarType = 'image';
+            existing.avatarValue = senderAvatarThumb;
+          }
+          existing.online = true;
+        }
+      }
+
+      function mergeIncomingCloudMessage(payload) {
+        if (!payload || !payload.id || !payload.senderId) return false;
+
+        // Register sender so you can see their name, avatar, profile & DM them!
+        upsertRemoteUser(payload.senderId, payload.senderName, payload.senderHandle, payload.senderBio, payload.senderAvatarThumb);
+
+        // Determine target chat bucket
+        let bucket = 'public';
+        if (payload.chatScope === 'dm') {
+          if (!state.me) return false;
+          const isForMe = payload.targetUserId === state.me.id || payload.targetHandle === state.me.handle;
+          const isFromMe = payload.senderId === state.me.id;
+          if (!isForMe && !isFromMe) return false;
+          bucket = isFromMe ? payload.targetUserId : payload.senderId;
+        }
+
+        if (!state.messages[bucket]) state.messages[bucket] = [];
+        if (state.messages[bucket].some((m) => m.id === payload.id)) return false;
+
+        state.messages[bucket].push({
+          id: payload.id,
+          senderId: payload.senderId,
+          senderName: payload.senderName || 'Member',
+          type: payload.type || 'text',
+          text: payload.text || '',
+          mediaUrl: payload.mediaDataUrl || '',
+          mediaName: payload.mediaName || '',
+          time: payload.time || formatTimeNow(),
+          reactions: payload.reactions || {},
+          ...(payload.replyTo ? { replyTo: payload.replyTo } : {})
+        });
+        return true;
+      }
+
+      // Send message to Built-in Cloud Relay (ntfy.sh) + optional Firebase
+      async function publishMessageToCloud(chatId, msg) {
+        const isPublic = chatId === 'public';
+        const targetPeer = isPublic ? null : getUser(chatId);
+        const packet = {
+          v: 4,
+          id: msg.id,
+          chatScope: isPublic ? 'public' : 'dm',
+          targetUserId: targetPeer ? targetPeer.id : '',
+          targetHandle: targetPeer ? targetPeer.handle : '',
+          senderId: state.me.id,
+          senderName: state.me.name,
+          senderHandle: state.me.handle,
+          senderBio: state.me.bio,
+          senderAvatarThumb: state.me.avatarShareThumb || '',
+          type: msg.type === 'photo' && msg.shareDataUrl ? 'photo' : 'text',
+          text: msg.text || (msg.type === 'music' ? `🎵 Shared music: ${msg.mediaName || 'Track'}` : msg.type === 'voice' ? `🎤 Sent a voice message (${msg.duration || '00:00'})` : ''),
+          mediaDataUrl: msg.shareDataUrl || '',
+          mediaName: msg.mediaName || '',
+          time: msg.time,
+          ...(msg.replyTo ? { replyTo: msg.replyTo } : {})
+        };
+
+        // 1. Built-in Zero-Config Cloud Relay (works immediately across all accounts/devices!)
+        try {
+          const bodyStr = JSON.stringify(packet);
+          if (bodyStr.length < 3800) {
+            await fetch(CLOUD_RELAY_URL, {
+              method: 'POST',
+              body: bodyStr
+            });
+          } else {
+            // Strip large thumbnail if packet exceeds 3.8KB
+            packet.senderAvatarThumb = '';
+            packet.mediaDataUrl = '';
+            await fetch(CLOUD_RELAY_URL, {
+              method: 'POST',
+              body: JSON.stringify(packet)
+            });
+          }
+        } catch (e) {}
+
+        // 2. Optional Custom Firebase RTDB
+        const fbBase = getFirebaseDbBase();
+        if (fbBase) {
+          try {
+            await fetch(`${fbBase}/chats/${encodeURIComponent(isPublic ? 'public' : 'dm')}/${encodeURIComponent(msg.id)}.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(packet)
+            });
+          } catch (e) {}
+        }
+      }
+
+      async function pollCloudMessages() {
+        let changed = false;
+
+        // 1. Poll Built-in Cloud Relay (ntfy.sh)
+        try {
+          const sinceParam = lastCloudUnixTs > 0 ? String(lastCloudUnixTs) : 'all';
+          const res = await fetch(`${CLOUD_RELAY_URL}/json?poll=1&since=${sinceParam}`);
+          if (res.ok) {
+            $('sync-status-badge').textContent = state.firebaseConfig ? '● Firebase Live' : '● Cloud Live';
+            const text = await res.text();
+            const lines = text.trim().split('\n').filter(Boolean);
+            lines.forEach((line) => {
+              try {
+                const evt = JSON.parse(line);
+                if (evt.time && evt.time >= lastCloudUnixTs) lastCloudUnixTs = evt.time;
+                if (evt.event === 'message' && evt.message) {
+                  const packet = JSON.parse(evt.message);
+                  if (packet && packet.v === 4 && mergeIncomingCloudMessage(packet)) {
+                    changed = true;
+                  }
+                }
+              } catch (e) {}
+            });
+          }
+        } catch (e) {
+          $('sync-status-badge').textContent = '● Local Sync';
+        }
+
+        // 2. Poll Optional Custom Firebase RTDB
+        const fbBase = getFirebaseDbBase();
+        if (fbBase) {
+          try {
+            const res = await fetch(`${fbBase}/chats/public.json`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data) {
+                Object.values(data).forEach((packet) => {
+                  if (mergeIncomingCloudMessage(packet)) changed = true;
+                });
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (changed) {
+          persistState(false);
+          if (state.me) renderAll();
+        }
+      }
+
+      function startLiveCloudPolling() {
+        clearInterval(cloudPollTimer);
+        pollCloudMessages();
+        cloudPollTimer = setInterval(pollCloudMessages, 2500);
+      }
+
+      function getFirebaseDbBase() {
+        if (!state.firebaseConfig || !state.firebaseConfig.databaseURL) return null;
+        return state.firebaseConfig.databaseURL.replace(/\/+$/, '');
+      }
+
+      async function syncFromLocalAndRender() {
+        try {
+          const savedUsers = storage.get('pulsechat_v4_users');
+          if (savedUsers) state.users = { ...state.users, ...JSON.parse(savedUsers) };
+          const savedMsgs = storage.get('pulsechat_v4_messages');
+          if (savedMsgs) {
+            const parsed = JSON.parse(savedMsgs);
+            Object.keys(parsed).forEach((bucket) => {
+              if (!state.messages[bucket]) state.messages[bucket] = [];
+              const existingIds = new Set(state.messages[bucket].map((m) => m.id));
+              (parsed[bucket] || []).forEach((m) => {
+                if (!existingIds.has(m.id)) state.messages[bucket].push(m);
+              });
+            });
+          }
+          await hydrateAllSavedMedia();
+          if (state.me) renderAll();
+        } catch (e) {}
+      }
+
+      if (liveChannel) {
+        liveChannel.onmessage = () => { syncFromLocalAndRender(); };
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key && e.key.startsWith('pulsechat_v4_')) {
+          syncFromLocalAndRender();
+        }
+      });
+
       const EMOJIS = ['🔥', '❤️', '😂', '👍', '🎉', '🎵', '🎮', '😎', '🙌', '💯', '✨', '🚀', '🥳', '🤯', '👏', '🤝'];
       const QUICK_REACTIONS = ['❤️', '🔥', '😂', '👍'];
 
-      // ---------- CLEAN STATE (ZERO PRE-MADE BOTS OR FAKE USERS) ----------
+      // ---------- CLEAN STATE ----------
       const state = {
         me: null,
         users: {},
         activeChat: 'public',
         activeTab: 'chats',
+        sidebarCollapsed: false,
         messages: { public: [] },
-        replyTo: null, // { id, senderName, snippet }
+        replyTo: null,
         searchQuery: '',
         obDraft: {
           avatarType: 'gradient',
           avatarValue: 'anim-grad-3',
+          avatarMediaKey: null,
+          avatarFallbackData: '',
+          avatarShareThumb: '',
           bannerType: 'gradient',
-          bannerValue: 'anim-grad-1'
+          bannerValue: 'anim-grad-1',
+          bannerMediaKey: null,
+          bannerFallbackData: ''
         },
         voice: {
           joined: false,
           muted: false,
+          monitoring: false,
           stream: null,
           audioCtx: null,
           analyser: null,
+          gainNode: null,
           rafId: null,
           speaking: false
         },
@@ -822,24 +1186,34 @@
       }
       window.addEventListener('resize', updateDeviceIndicator);
 
-      // ---------- PERSISTENCE (TEXT/FRIENDS/PROFILE) ----------
-      function persistState() {
-        if (!state.me) return;
-        const safeMe = {
-          ...state.me,
-          avatarType: state.me.avatarType === 'gradient' ? 'gradient' : 'gradient',
-          avatarValue: state.me.avatarType === 'gradient' ? state.me.avatarValue : 'anim-grad-3',
-          bannerType: state.me.bannerType === 'gradient' ? 'gradient' : 'gradient',
-          bannerValue: state.me.bannerType === 'gradient' ? state.me.bannerValue : 'anim-grad-1'
-        };
-        storage.set('pulsechat_v2_me', JSON.stringify(safeMe));
-        storage.set('pulsechat_v2_users', JSON.stringify(state.users));
-        // Save text messages (skip transient blob URLs)
+      // ---------- PERSISTENCE ----------
+      function persistState(shouldBroadcast = true) {
+        if (state.me) {
+          const safeMe = {
+            ...state.me,
+            avatarValue: state.me.avatarType === 'gradient' ? state.me.avatarValue : (state.me.avatarFallbackData || ''),
+            bannerValue: state.me.bannerType === 'gradient' ? state.me.bannerValue : (state.me.bannerFallbackData || '')
+          };
+          storage.set('pulsechat_v4_me', JSON.stringify(safeMe));
+          // Also remember profile by handle so switching accounts restores your PFP & banner!
+          try {
+            const profiles = JSON.parse(storage.get('pulsechat_v4_accounts') || '{}');
+            profiles[state.me.handle] = safeMe;
+            storage.set('pulsechat_v4_accounts', JSON.stringify(profiles));
+          } catch (e) {}
+        }
+
+        storage.set('pulsechat_v4_users', JSON.stringify(state.users));
+
         const cleanMsgs = {};
         Object.keys(state.messages).forEach((k) => {
-          cleanMsgs[k] = (state.messages[k] || []).filter((m) => m.type === 'text');
+          cleanMsgs[k] = (state.messages[k] || []).map((m) => ({
+            ...m,
+            mediaUrl: m.mediaUrl && m.mediaUrl.startsWith('data:') ? m.mediaUrl : ''
+          }));
         });
-        storage.set('pulsechat_v2_messages', JSON.stringify(cleanMsgs));
+        storage.set('pulsechat_v4_messages', JSON.stringify(cleanMsgs));
+        if (shouldBroadcast) broadcastLocalUpdate();
       }
 
       // ---------- SCREEN NAVIGATION ----------
@@ -853,7 +1227,7 @@
 
       // ---------- LOGIN & ONBOARDING ----------
       $('btn-google-login').addEventListener('click', () => {
-        showToast('Signed in with Google! Customize your profile.', 'success');
+        showToast('Signed in with Google! Set up your profile.', 'success');
         $('ob-username').value = '';
         $('ob-bio').value = '';
         updateOnboardingPreviews();
@@ -868,7 +1242,6 @@
 
       $('ob-username').addEventListener('input', updateOnboardingPreviews);
 
-      // Clicking anywhere on Onboarding Banner triggers file upload
       $('ob-banner-clickzone').addEventListener('click', (e) => {
         if (e.target === $('ob-banner-input')) return;
         $('ob-banner-input').click();
@@ -877,7 +1250,6 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('ob-banner-input').click(); }
       });
 
-      // Clicking anywhere on Onboarding Avatar triggers file upload
       $('ob-avatar-clickzone').addEventListener('click', (e) => {
         if (e.target === $('ob-avatar-input')) return;
         $('ob-avatar-input').click();
@@ -886,26 +1258,35 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('ob-avatar-input').click(); }
       });
 
-      $('ob-avatar-input').addEventListener('change', (e) => {
+      $('ob-avatar-input').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const url = URL.createObjectURL(file);
-        state.obDraft.avatarType = file.type.startsWith('video/') ? 'video' : 'image';
+        const key = 'me_avatar_' + Date.now();
+        const url = await saveMediaBlob(key, file);
+        const isVid = file.type.startsWith('video/');
+        state.obDraft.avatarType = isVid ? 'video' : 'image';
         state.obDraft.avatarValue = url;
+        state.obDraft.avatarMediaKey = key;
+        state.obDraft.avatarFallbackData = isVid ? '' : await createImageDataUrl(file, 256, 0.8);
+        state.obDraft.avatarShareThumb = isVid ? '' : await createImageDataUrl(file, 48, 0.55);
         updateOnboardingPreviews();
         e.target.value = '';
-        showToast(file.type.startsWith('video/') ? 'Animated video avatar added!' : 'Profile picture updated!', 'success');
+        showToast(isVid ? 'Video avatar saved!' : 'Profile picture saved!', 'success');
       });
 
-      $('ob-banner-input').addEventListener('change', (e) => {
+      $('ob-banner-input').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const url = URL.createObjectURL(file);
-        state.obDraft.bannerType = file.type.startsWith('video/') ? 'video' : 'image';
+        const key = 'me_banner_' + Date.now();
+        const url = await saveMediaBlob(key, file);
+        const isVid = file.type.startsWith('video/');
+        state.obDraft.bannerType = isVid ? 'video' : 'image';
         state.obDraft.bannerValue = url;
+        state.obDraft.bannerMediaKey = key;
+        state.obDraft.bannerFallbackData = isVid ? '' : await createImageDataUrl(file, 640, 0.78);
         updateOnboardingPreviews();
         e.target.value = '';
-        showToast(file.type.startsWith('video/') ? 'Video banner added!' : 'Banner updated!', 'success');
+        showToast(isVid ? 'Video banner saved!' : 'Banner saved!', 'success');
       });
 
       document.querySelectorAll('.ob-preset-btn').forEach((btn) => {
@@ -914,47 +1295,104 @@
           btn.classList.replace('border-transparent', 'border-white/80');
           state.obDraft.bannerType = 'gradient';
           state.obDraft.bannerValue = btn.dataset.bannerPreset;
+          state.obDraft.bannerMediaKey = null;
+          state.obDraft.bannerFallbackData = '';
           updateOnboardingPreviews();
         });
       });
 
-      $('form-onboarding').addEventListener('submit', (e) => {
+      $('form-onboarding').addEventListener('submit', async (e) => {
         e.preventDefault();
         const rawName = $('ob-username').value.trim();
         if (!rawName) return;
-        const handle = '@' + rawName.toLowerCase().replace(/[^a-z0-9_]/g, '');
+        const slug = rawName.toLowerCase().replace(/[^a-z0-9_]/g, '') || ('user' + Date.now());
+        const handle = '@' + slug;
+
+        // Check if this username was used before on this device so we keep its unique ID & saved media
+        let prevAcc = null;
+        try {
+          const accounts = JSON.parse(storage.get('pulsechat_v4_accounts') || '{}');
+          if (accounts[handle]) prevAcc = accounts[handle];
+        } catch (err) {}
+
+        const uniqueId = (prevAcc && prevAcc.id) ? prevAcc.id : ('u_' + slug + '_' + Math.random().toString(36).slice(2, 6));
+        const hasNewAvatar = state.obDraft.avatarType !== 'gradient';
+        const hasNewBanner = state.obDraft.bannerType !== 'gradient';
+
         state.me = {
-          id: 'u_me',
+          id: uniqueId,
           name: rawName,
           handle,
-          bio: $('ob-bio').value.trim() || 'Hey there! I am on PulseChat.',
+          bio: $('ob-bio').value.trim() || (prevAcc && prevAcc.bio) || 'Hey there! I am on PulseChat.',
           status: 'online',
-          avatarType: state.obDraft.avatarType,
-          avatarValue: state.obDraft.avatarValue,
-          bannerType: state.obDraft.bannerType,
-          bannerValue: state.obDraft.bannerValue,
+          avatarType: hasNewAvatar ? state.obDraft.avatarType : (prevAcc ? prevAcc.avatarType : state.obDraft.avatarType),
+          avatarValue: hasNewAvatar ? state.obDraft.avatarValue : (prevAcc ? prevAcc.avatarValue : state.obDraft.avatarValue),
+          avatarMediaKey: hasNewAvatar ? state.obDraft.avatarMediaKey : (prevAcc ? prevAcc.avatarMediaKey : null),
+          avatarFallbackData: hasNewAvatar ? state.obDraft.avatarFallbackData : (prevAcc ? prevAcc.avatarFallbackData : ''),
+          avatarShareThumb: hasNewAvatar ? state.obDraft.avatarShareThumb : (prevAcc ? prevAcc.avatarShareThumb : ''),
+          bannerType: hasNewBanner ? state.obDraft.bannerType : (prevAcc ? prevAcc.bannerType : state.obDraft.bannerType),
+          bannerValue: hasNewBanner ? state.obDraft.bannerValue : (prevAcc ? prevAcc.bannerValue : state.obDraft.bannerValue),
+          bannerMediaKey: hasNewBanner ? state.obDraft.bannerMediaKey : (prevAcc ? prevAcc.bannerMediaKey : null),
+          bannerFallbackData: hasNewBanner ? state.obDraft.bannerFallbackData : (prevAcc ? prevAcc.bannerFallbackData : ''),
           online: true,
           followers: 0,
           followingCount: Object.values(state.users).filter((u) => u.following).length
         };
+
+        await hydrateAllSavedMedia();
         persistState();
         showScreen('app');
         renderAll();
+        startLiveCloudPolling();
         showToast(`Welcome to PulseChat, ${state.me.name}!`, 'success');
       });
 
-      // ---------- SIDEBAR & TABS ----------
-      function openSidebar() {
-        $('sidebar').classList.remove('-translate-x-full');
-        $('mobile-overlay').classList.remove('hidden');
+      // ---------- SLIDEABLE SIDEBAR TOGGLE ----------
+      function isDesktop() {
+        return window.innerWidth >= 1024;
       }
-      function closeSidebar() {
-        $('sidebar').classList.add('-translate-x-full');
-        $('mobile-overlay').classList.add('hidden');
+
+      function applySidebarState() {
+        const sb = $('sidebar');
+        const ov = $('mobile-overlay');
+        if (isDesktop()) {
+          sb.classList.remove('-translate-x-full');
+          ov.classList.add('hidden');
+          sb.classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
+        } else {
+          sb.classList.remove('sidebar-collapsed');
+          sb.classList.toggle('-translate-x-full', state.sidebarCollapsed);
+          ov.classList.toggle('hidden', state.sidebarCollapsed);
+        }
+        const icon = $('sidebar-toggle-icon');
+        if (icon) {
+          icon.setAttribute('data-lucide', state.sidebarCollapsed ? 'panel-left-open' : 'panel-left-close');
+          lucide.createIcons();
+        }
       }
-      $('btn-open-sidebar').addEventListener('click', openSidebar);
-      $('btn-close-sidebar').addEventListener('click', closeSidebar);
-      $('mobile-overlay').addEventListener('click', closeSidebar);
+
+      function toggleSidebar() {
+        state.sidebarCollapsed = !state.sidebarCollapsed;
+        applySidebarState();
+      }
+
+      function closeSidebarOnMobile() {
+        if (!isDesktop()) {
+          state.sidebarCollapsed = true;
+          applySidebarState();
+        }
+      }
+
+      $('btn-toggle-sidebar').addEventListener('click', toggleSidebar);
+      $('btn-slide-hide-sidebar').addEventListener('click', () => {
+        state.sidebarCollapsed = true;
+        applySidebarState();
+      });
+      $('mobile-overlay').addEventListener('click', () => {
+        state.sidebarCollapsed = true;
+        applySidebarState();
+      });
+      window.addEventListener('resize', applySidebarState);
 
       function switchSidebarTab(tab) {
         state.activeTab = tab;
@@ -976,7 +1414,7 @@
       $('btn-select-public').addEventListener('click', () => {
         state.activeChat = 'public';
         clearReply();
-        closeSidebar();
+        closeSidebarOnMobile();
         renderAll();
       });
 
@@ -1043,7 +1481,6 @@
       // ---------- RENDERING ----------
       function renderAll() {
         if (!state.me) return;
-        // Sidebar & Header self avatar + status
         const avatarHtml = renderMediaHtml(state.me.avatarType, state.me.avatarValue, state.me.name);
         $('sidebar-my-avatar').innerHTML = avatarHtml;
         $('header-my-avatar').innerHTML = avatarHtml;
@@ -1051,14 +1488,14 @@
         $('sidebar-my-status-dot').className = `absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-surface-950 ${statusColorClass(state.me.status)}`;
         $('sidebar-status-label').textContent = statusLabelText(state.me.status);
 
-        const followingList = Object.values(state.users).filter((u) => u.following);
+        const otherUsers = Object.values(state.users).filter((u) => u.id !== state.me.id);
+        const followingList = otherUsers.filter((u) => u.following);
         state.me.followingCount = followingList.length;
         $('following-count-pill').textContent = String(followingList.length);
 
-        const onlineTotal = Object.values(state.users).filter((u) => u.online).length + 1;
+        const onlineTotal = otherUsers.filter((u) => u.online).length + 1;
         $('public-online-count').textContent = `${onlineTotal} online`;
 
-        // Public button active highlight
         const pubBtn = $('btn-select-public');
         pubBtn.className = state.activeChat === 'public'
           ? 'w-full flex items-center gap-3 p-2.5 rounded-xl bg-brand-500/20 border border-brand-500/50 text-left transition'
@@ -1079,14 +1516,14 @@
 
       function renderDmList() {
         const container = $('dm-list');
-        const allUsers = Object.values(state.users);
+        const allUsers = Object.values(state.users).filter((u) => !state.me || u.id !== state.me.id);
         container.innerHTML = '';
 
         if (!allUsers.length) {
           container.innerHTML = `
             <div class="bg-surface-850/60 border border-dashed border-surface-700 rounded-xl p-3 text-center">
               <p class="text-[11px] text-slate-400">No friends added yet.</p>
-              <p class="text-[10px] text-slate-500 mt-0.5">Invite friends to start Private DMs!</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">When others chat in Public, they appear here too!</p>
             </div>
           `;
           return;
@@ -1096,7 +1533,7 @@
           const isActive = state.activeChat === user.id;
           const dmMsgs = state.messages[user.id] || [];
           const lastMsg = dmMsgs[dmMsgs.length - 1];
-          const preview = lastMsg ? (lastMsg.text || (lastMsg.type === 'photo' ? 'Photo' : lastMsg.type === 'music' ? 'Music' : 'Voice note')) : (user.following ? 'Following • Start DM' : 'Tap to message');
+          const preview = lastMsg ? (lastMsg.text || (lastMsg.type === 'photo' ? 'Photo' : lastMsg.type === 'music' ? 'Music' : 'Voice note')) : (user.following ? 'Following • Start DM' : 'Tap to private chat');
 
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -1117,7 +1554,7 @@
           btn.addEventListener('click', () => {
             state.activeChat = user.id;
             clearReply();
-            closeSidebar();
+            closeSidebarOnMobile();
             renderAll();
           });
           container.appendChild(btn);
@@ -1127,14 +1564,14 @@
       function renderFriendsPanel() {
         const container = $('friends-list');
         const q = ($('friend-search').value || '').trim().toLowerCase();
-        const list = Object.values(state.users).filter((u) => !q || u.name.toLowerCase().includes(q) || u.handle.toLowerCase().includes(q));
+        const list = Object.values(state.users).filter((u) => (!state.me || u.id !== state.me.id) && (!q || u.name.toLowerCase().includes(q) || u.handle.toLowerCase().includes(q)));
         container.innerHTML = '';
 
         if (!list.length) {
           container.innerHTML = `
             <div class="text-center py-6 px-2">
-              <p class="text-xs text-slate-400 font-medium">${q ? 'No matching friends found.' : 'Your Friends list is clean!'}</p>
-              <p class="text-[11px] text-slate-500 mt-1">Share your invite link or add friends by username above.</p>
+              <p class="text-xs text-slate-400 font-medium">${q ? 'No matching friends found.' : 'No other members yet.'}</p>
+              <p class="text-[11px] text-slate-500 mt-1">Share your invite link — anyone who chats shows up automatically!</p>
             </div>
           `;
           return;
@@ -1164,7 +1601,7 @@
             state.activeChat = user.id;
             switchSidebarTab('chats');
             clearReply();
-            closeSidebar();
+            closeSidebarOnMobile();
             renderAll();
           });
           container.appendChild(card);
@@ -1190,7 +1627,7 @@
           $('chat-header-title').textContent = '# Global Lounge';
           $('chat-type-pill').textContent = 'PUBLIC';
           $('chat-type-pill').className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-400 shrink-0';
-          $('chat-header-subtitle').textContent = 'Public room • Everyone who joins sees messages here';
+          $('chat-header-subtitle').textContent = 'Live public room • Messages sync across all accounts';
           $('chat-text-input').placeholder = 'Message # Global Lounge...';
           $('btn-header-profile').classList.add('hidden');
           $('btn-header-profile').classList.remove('flex');
@@ -1212,7 +1649,7 @@
       $('btn-header-profile').addEventListener('click', () => {
         if (state.activeChat !== 'public') openProfileModal(state.activeChat);
       });
-      $('btn-header-my-profile').addEventListener('click', () => openProfileModal('u_me'));
+      $('btn-header-my-profile').addEventListener('click', () => openProfileModal(state.me.id));
 
       function renderMessages() {
         const feed = $('messages-feed');
@@ -1228,7 +1665,7 @@
                 <i data-lucide="${q ? 'search-x' : 'sparkles'}" class="w-6 h-6 text-brand-400"></i>
               </div>
               <p class="text-sm sm:text-base font-bold text-white">${q ? 'No matching messages' : (state.activeChat === 'public' ? 'Welcome to # Global Lounge' : 'Start a Private Conversation')}</p>
-              <p class="text-xs text-slate-400 mt-1 max-w-sm">${q ? 'Try a different keyword.' : 'Send a message, photo, music track, or voice note — or invite your real friends to join!'}</p>
+              <p class="text-xs text-slate-400 mt-1 max-w-sm">${q ? 'Try a different keyword.' : 'Send a message — anyone logged into another account or device will see it live!'}</p>
               ${!q ? `
                 <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
                   <button type="button" id="empty-invite-btn" class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold flex items-center gap-1.5 transition">
@@ -1246,14 +1683,15 @@
           const invBtn = $('empty-invite-btn');
           if (invBtn) invBtn.addEventListener('click', openInviteModal);
           const profBtn = $('empty-profile-btn');
-          if (profBtn) profBtn.addEventListener('click', () => openProfileModal('u_me'));
+          if (profBtn) profBtn.addEventListener('click', () => openProfileModal(state.me.id));
           lucide.createIcons();
           return;
         }
 
         msgs.forEach((msg) => {
-          const sender = getUser(msg.senderId) || { id: 'unknown', name: 'Unknown', avatarType: 'gradient', avatarValue: 'anim-grad-4' };
+          const sender = getUser(msg.senderId) || { id: msg.senderId || 'unknown', name: msg.senderName || 'Member', avatarType: 'gradient', avatarValue: 'anim-grad-4' };
           const isMe = state.me && msg.senderId === state.me.id;
+          const resolvedMediaUrl = msg.mediaUrl || (msg.mediaKey ? mediaCache.get(msg.mediaKey) : '');
 
           const row = document.createElement('div');
           row.className = `group flex items-start gap-2.5 sm:gap-3 max-w-3xl ${isMe ? 'ml-auto flex-row-reverse' : ''}`;
@@ -1270,14 +1708,14 @@
           if (msg.text) {
             bodyHtml += `<p class="text-sm leading-relaxed break-words ${isMe ? 'text-white' : 'text-slate-100'}">${escapeHtml(msg.text)}</p>`;
           }
-          if (msg.type === 'photo' && msg.mediaUrl) {
+          if (msg.type === 'photo' && resolvedMediaUrl) {
             bodyHtml += `
-              <div class="mt-2 rounded-xl overflow-hidden border border-white/10 max-w-xs cursor-pointer photo-preview-trigger" data-src="${msg.mediaUrl}">
-                <img src="${msg.mediaUrl}" alt="${escapeHtml(msg.mediaName || 'Photo')}" class="max-w-full max-h-64 object-cover block" />
+              <div class="mt-2 rounded-xl overflow-hidden border border-white/10 max-w-xs cursor-pointer photo-preview-trigger" data-src="${resolvedMediaUrl}">
+                <img src="${resolvedMediaUrl}" alt="${escapeHtml(msg.mediaName || 'Photo')}" class="max-w-full max-h-64 object-cover block" />
               </div>
             `;
           }
-          if (msg.type === 'music' && msg.mediaUrl) {
+          if (msg.type === 'music' && resolvedMediaUrl) {
             bodyHtml += `
               <div class="mt-2 bg-black/30 border border-white/10 rounded-xl p-2.5 min-w-[220px] max-w-xs">
                 <div class="flex items-center gap-2 mb-2">
@@ -1286,23 +1724,22 @@
                   </div>
                   <span class="text-xs font-semibold text-white truncate">${escapeHtml(msg.mediaName || 'Audio Track')}</span>
                 </div>
-                <audio controls src="${msg.mediaUrl}" class="w-full h-8"></audio>
+                <audio controls src="${resolvedMediaUrl}" class="w-full h-8"></audio>
               </div>
             `;
           }
-          if (msg.type === 'voice' && msg.mediaUrl) {
+          if (msg.type === 'voice' && resolvedMediaUrl) {
             bodyHtml += `
               <div class="mt-2 bg-black/30 border border-emerald-500/30 rounded-xl p-2.5 min-w-[220px] max-w-xs">
                 <div class="flex items-center gap-2 mb-1.5">
                   <i data-lucide="mic" class="w-3.5 h-3.5 text-emerald-400"></i>
                   <span class="text-[11px] font-semibold text-emerald-300">Voice Message ${msg.duration ? `(${escapeHtml(msg.duration)})` : ''}</span>
                 </div>
-                <audio controls src="${msg.mediaUrl}" class="w-full h-8"></audio>
+                <audio controls src="${resolvedMediaUrl}" class="w-full h-8"></audio>
               </div>
             `;
           }
 
-          // Reactions pills
           const reactions = msg.reactions || {};
           const reactionKeys = Object.keys(reactions).filter((k) => reactions[k] > 0);
           const reactionsHtml = reactionKeys.length
@@ -1322,7 +1759,6 @@
                 ${bodyHtml}
               </div>
               ${reactionsHtml}
-              <!-- Hover / Tap Action Bar -->
               <div class="flex items-center gap-1 mt-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
                 ${QUICK_REACTIONS.map((em) => `<button type="button" data-react="${em}" class="quick-react-btn px-1.5 py-0.5 rounded-md hover:bg-surface-800 text-xs transition" title="React ${em}">${em}</button>`).join('')}
                 <button type="button" class="reply-msg-btn p-1 rounded-md text-slate-400 hover:text-white hover:bg-surface-800 transition" title="Reply">
@@ -1368,13 +1804,14 @@
         lucide.createIcons();
       }
 
-      // ---------- SENDING MESSAGES ----------
+      // ---------- SENDING MESSAGES (INSTANT LOCAL + REAL CROSS-ACCOUNT CLOUD SYNC) ----------
       function pushMessage(payload) {
         if (!state.me) return;
         if (!state.messages[state.activeChat]) state.messages[state.activeChat] = [];
         const newMsg = {
           id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           senderId: state.me.id,
+          senderName: state.me.name,
           time: formatTimeNow(),
           reactions: {},
           ...(state.replyTo ? { replyTo: { ...state.replyTo } } : {}),
@@ -1383,8 +1820,9 @@
         state.messages[state.activeChat].push(newMsg);
         clearReply();
         $('emoji-popover').classList.add('hidden');
-        persistState();
         renderAll();
+        persistState();
+        publishMessageToCloud(state.activeChat, newMsg);
       }
 
       $('form-message').addEventListener('submit', (e) => {
@@ -1396,41 +1834,51 @@
         pushMessage({ type: 'text', text });
       });
 
-      $('chat-photo-input').addEventListener('change', (e) => {
+      $('chat-photo-input').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const url = URL.createObjectURL(file);
-        pushMessage({ type: 'photo', text: '', mediaUrl: url, mediaName: file.name });
+        const key = 'msg_photo_' + Date.now();
+        const url = await saveMediaBlob(key, file);
+        const shareDataUrl = await createImageDataUrl(file, 220, 0.55);
+        pushMessage({ type: 'photo', text: '', mediaUrl: url, mediaKey: key, shareDataUrl, mediaName: file.name });
         e.target.value = '';
         showToast('Photo sent!', 'success');
       });
 
-      $('chat-music-input').addEventListener('change', (e) => {
+      $('chat-music-input').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const url = URL.createObjectURL(file);
-        pushMessage({ type: 'music', text: '', mediaUrl: url, mediaName: file.name });
+        const key = 'msg_music_' + Date.now();
+        const url = await saveMediaBlob(key, file);
+        pushMessage({ type: 'music', text: '', mediaUrl: url, mediaKey: key, mediaName: file.name });
         e.target.value = '';
         showToast('Music track sent!', 'success');
       });
 
       // ---------- MIC VOICE MESSAGE RECORDING ----------
+      function pickSupportedAudioMime() {
+        if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+        const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+        return candidates.find((c) => MediaRecorder.isTypeSupported(c)) || '';
+      }
+
       async function startVoiceRecording() {
         if (state.recorder.active) return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast('Microphone API not supported in this browser.', 'error');
+          showToast('Microphone requires HTTPS (works on GitHub Pages!).', 'error');
           return;
         }
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const mr = new MediaRecorder(stream);
+          const mimeType = pickSupportedAudioMime();
+          const mr = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
           state.recorder.chunks = [];
           state.recorder.mediaRecorder = mr;
           state.recorder.active = true;
           state.recorder.seconds = 0;
 
-          mr.ondataavailable = (ev) => { if (ev.data.size > 0) state.recorder.chunks.push(ev.data); };
-          mr.start();
+          mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) state.recorder.chunks.push(ev.data); };
+          mr.start(200);
 
           $('recording-bar').classList.remove('hidden');
           $('rec-timer').textContent = '00:00';
@@ -1442,7 +1890,7 @@
             $('rec-timer').textContent = `${m}:${s}`;
           }, 1000);
         } catch (err) {
-          showToast('Microphone permission denied or unavailable.', 'error');
+          showToast('Please allow Microphone permission in your browser.', 'error');
         }
       }
 
@@ -1454,17 +1902,18 @@
         state.recorder.active = false;
         $('recording-bar').classList.add('hidden');
 
-        mr.onstop = () => {
+        mr.onstop = async () => {
           mr.stream.getTracks().forEach((t) => t.stop());
           if (shouldSend && state.recorder.chunks.length) {
-            const blob = new Blob(state.recorder.chunks, { type: 'audio/webm' });
-            const url = URL.createObjectURL(blob);
-            pushMessage({ type: 'voice', text: '', mediaUrl: url, duration: durText });
+            const blob = new Blob(state.recorder.chunks, { type: mr.mimeType || 'audio/webm' });
+            const key = 'msg_voice_' + Date.now();
+            const url = await saveMediaBlob(key, blob);
+            pushMessage({ type: 'voice', text: '', mediaUrl: url, mediaKey: key, duration: durText });
             showToast('Voice message sent!', 'success');
           }
           state.recorder.chunks = [];
         };
-        mr.stop();
+        if (mr.state !== 'inactive') mr.stop();
       }
 
       $('btn-mic-record').addEventListener('click', () => {
@@ -1479,27 +1928,34 @@
         if (state.voice.joined) return;
         state.voice.joined = true;
         state.voice.muted = false;
+        state.voice.monitoring = false;
         $('voice-room-bar').classList.remove('hidden');
         $('voice-room-btn-text').textContent = 'In Voice';
         $('voice-room-label').textContent = state.activeChat === 'public' ? 'Public Voice Lounge' : `Voice Call • ${getUser(state.activeChat)?.name || 'DM'}`;
 
         try {
           if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
             state.voice.stream = stream;
             const AudioContextCls = window.AudioContext || window.webkitAudioContext;
             const ctx = new AudioContextCls();
+            if (ctx.state === 'suspended') await ctx.resume();
             const src = ctx.createMediaStreamSource(stream);
             const analyser = ctx.createAnalyser();
             analyser.fftSize = 256;
+            const gainNode = ctx.createGain();
+            gainNode.gain.value = 0;
             src.connect(analyser);
+            analyser.connect(gainNode);
+            gainNode.connect(ctx.destination);
             state.voice.audioCtx = ctx;
             state.voice.analyser = analyser;
+            state.voice.gainNode = gainNode;
             monitorMicLevel();
             showToast('Joined Live Voice Chat with Mic On!', 'success');
           }
         } catch (err) {
-          showToast('Joined Voice Lounge (Mic permission blocked — listen mode).', 'info');
+          showToast('Microphone permission blocked — joined in listen mode.', 'info');
         }
         updateVoiceMuteUi();
         renderVoiceParticipants();
@@ -1514,9 +1970,9 @@
           let sum = 0;
           for (let i = 0; i < data.length; i++) sum += data[i];
           const avg = state.voice.muted ? 0 : sum / data.length;
-          const pct = Math.min(100, Math.round(avg * 1.8));
+          const pct = Math.min(100, Math.round(avg * 2.2));
           $('voice-meter-fill').style.width = pct + '%';
-          const nowSpeaking = pct > 18 && !state.voice.muted;
+          const nowSpeaking = pct > 15 && !state.voice.muted;
           if (nowSpeaking !== state.voice.speaking) {
             state.voice.speaking = nowSpeaking;
             const myRing = document.querySelector('[data-voice-me="true"]');
@@ -1531,10 +1987,11 @@
         cancelAnimationFrame(state.voice.rafId);
         if (state.voice.stream) state.voice.stream.getTracks().forEach((t) => t.stop());
         if (state.voice.audioCtx) state.voice.audioCtx.close().catch(() => {});
-        state.voice = { joined: false, muted: false, stream: null, audioCtx: null, analyser: null, rafId: null, speaking: false };
+        state.voice = { joined: false, muted: false, monitoring: false, stream: null, audioCtx: null, analyser: null, gainNode: null, rafId: null, speaking: false };
         $('voice-room-bar').classList.add('hidden');
         $('voice-room-btn-text').textContent = 'Voice';
         $('voice-meter-fill').style.width = '0%';
+        $('voice-monitor-text').textContent = 'Test Mic';
         showToast('Left Voice Chat.', 'info');
       }
 
@@ -1579,9 +2036,19 @@
         state.voice.muted = !state.voice.muted;
         updateVoiceMuteUi();
       });
+      $('btn-voice-monitor').addEventListener('click', () => {
+        if (!state.voice.gainNode) {
+          showToast('Mic not active — allow microphone first.', 'error');
+          return;
+        }
+        state.voice.monitoring = !state.voice.monitoring;
+        state.voice.gainNode.gain.value = state.voice.monitoring ? 0.85 : 0;
+        $('voice-monitor-text').textContent = state.voice.monitoring ? 'Stop Test' : 'Test Mic';
+        showToast(state.voice.monitoring ? 'Mic loopback ON — speak to test!' : 'Mic loopback OFF.', 'info');
+      });
       $('btn-voice-leave').addEventListener('click', leaveVoiceRoom);
 
-      // ---------- PROFILE MODAL (FIXED BANNER & AVATAR CLICK ANYWHERE) ----------
+      // ---------- PROFILE MODAL ----------
       function openProfileModal(userId) {
         const user = getUser(userId);
         if (!user) return;
@@ -1591,7 +2058,6 @@
         $('mp-banner').innerHTML = renderBannerHtml(user.bannerType, user.bannerValue);
         $('mp-avatar').innerHTML = renderMediaHtml(user.avatarType, user.avatarValue, user.name);
 
-        // Enable click-anywhere cursor & hover overlay for own profile
         $('mp-banner-clickzone').classList.toggle('cursor-pointer', isMe);
         $('mp-avatar-clickzone').classList.toggle('cursor-pointer', isMe);
         $('mp-banner-overlay').classList.toggle('hidden', !isMe);
@@ -1648,63 +2114,72 @@
         $('modal-profile').classList.remove('flex');
       }
 
-      $('btn-my-profile').addEventListener('click', () => openProfileModal('u_me'));
+      $('btn-my-profile').addEventListener('click', () => { if (state.me) openProfileModal(state.me.id); });
       $('btn-close-profile-modal').addEventListener('click', (e) => {
         e.stopPropagation();
         closeProfileModal();
       });
 
-      // Clicking anywhere on Profile Banner opens file picker (when viewing own profile)
       $('mp-banner-clickzone').addEventListener('click', (e) => {
-        if (state.profileModalUserId !== 'u_me') return;
+        if (!state.me || state.profileModalUserId !== state.me.id) return;
         if (e.target.closest('#btn-close-profile-modal') || e.target === $('mp-banner-input')) return;
         $('mp-banner-input').click();
       });
 
-      // Clicking anywhere on Profile Avatar opens file picker (when viewing own profile)
       $('mp-avatar-clickzone').addEventListener('click', (e) => {
-        if (state.profileModalUserId !== 'u_me') return;
+        if (!state.me || state.profileModalUserId !== state.me.id) return;
         if (e.target === $('mp-avatar-input')) return;
         $('mp-avatar-input').click();
       });
 
-      // Explicit buttons inside Edit Profile form too
       $('btn-mp-trigger-banner').addEventListener('click', () => $('mp-banner-input').click());
       $('btn-mp-trigger-avatar').addEventListener('click', () => $('mp-avatar-input').click());
 
-      // Animated banner preset buttons inside Profile Edit Modal
       document.querySelectorAll('.mp-preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (!state.me) return;
           state.me.bannerType = 'gradient';
           state.me.bannerValue = btn.dataset.mpBannerPreset;
+          state.me.bannerMediaKey = null;
+          state.me.bannerFallbackData = '';
           $('mp-banner').innerHTML = renderBannerHtml(state.me.bannerType, state.me.bannerValue);
           persistState();
-          showToast('Animated banner theme applied!', 'success');
+          showToast('Animated banner theme saved!', 'success');
         });
       });
 
-      $('mp-avatar-input').addEventListener('change', (e) => {
+      $('mp-avatar-input').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file || !state.me) return;
-        const url = URL.createObjectURL(file);
-        state.me.avatarType = file.type.startsWith('video/') ? 'video' : 'image';
+        const key = 'me_avatar_' + Date.now();
+        const url = await saveMediaBlob(key, file);
+        const isVid = file.type.startsWith('video/');
+        state.me.avatarType = isVid ? 'video' : 'image';
         state.me.avatarValue = url;
+        state.me.avatarMediaKey = key;
+        state.me.avatarFallbackData = isVid ? '' : await createImageDataUrl(file, 256, 0.8);
+        state.me.avatarShareThumb = isVid ? '' : await createImageDataUrl(file, 48, 0.55);
         $('mp-avatar').innerHTML = renderMediaHtml(state.me.avatarType, state.me.avatarValue, state.me.name);
         e.target.value = '';
+        persistState();
         renderAll();
-        showToast(file.type.startsWith('video/') ? 'Video avatar updated!' : 'Profile avatar updated!', 'success');
+        showToast(isVid ? 'Video avatar saved permanently!' : 'Profile picture saved permanently!', 'success');
       });
 
-      $('mp-banner-input').addEventListener('change', (e) => {
+      $('mp-banner-input').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file || !state.me) return;
-        const url = URL.createObjectURL(file);
-        state.me.bannerType = file.type.startsWith('video/') ? 'video' : 'image';
+        const key = 'me_banner_' + Date.now();
+        const url = await saveMediaBlob(key, file);
+        const isVid = file.type.startsWith('video/');
+        state.me.bannerType = isVid ? 'video' : 'image';
         state.me.bannerValue = url;
+        state.me.bannerMediaKey = key;
+        state.me.bannerFallbackData = isVid ? '' : await createImageDataUrl(file, 640, 0.78);
         $('mp-banner').innerHTML = renderBannerHtml(state.me.bannerType, state.me.bannerValue);
         e.target.value = '';
-        showToast(file.type.startsWith('video/') ? 'Video banner updated!' : 'Profile banner updated!', 'success');
+        persistState();
+        showToast(isVid ? 'Video banner saved permanently!' : 'Profile banner saved permanently!', 'success');
       });
 
       $('mp-edit-form').addEventListener('submit', (e) => {
@@ -1719,7 +2194,7 @@
         persistState();
         closeProfileModal();
         renderAll();
-        showToast('Profile saved!', 'success');
+        showToast('Profile saved permanently!', 'success');
       });
 
       // ---------- INVITE FRIENDS MODAL ----------
@@ -1766,13 +2241,14 @@
         e.preventDefault();
         const name = $('invite-username-input').value.trim();
         if (!name) return;
-        const id = 'u_' + Date.now();
+        const slug = name.toLowerCase().replace(/[^a-z0-9_]/g, '') || ('user' + Date.now());
+        const id = 'u_' + slug;
         const grads = ['anim-grad-1', 'anim-grad-2', 'anim-grad-3', 'anim-grad-4'];
         const grad = grads[Math.floor(Math.random() * grads.length)];
         state.users[id] = {
           id,
           name,
-          handle: '@' + name.toLowerCase().replace(/[^a-z0-9_]/g, ''),
+          handle: '@' + slug,
           bio: 'Invited to PulseChat',
           avatarType: 'gradient',
           avatarValue: grad,
@@ -1812,9 +2288,9 @@
         if (!raw) {
           storage.remove('pulsechat_firebase_config');
           state.firebaseConfig = null;
-          $('sync-status-badge').textContent = '● Ready';
+          $('sync-status-badge').textContent = '● Cloud Live';
           closeFirebaseModal();
-          showToast('Firebase config cleared.', 'info');
+          showToast('Using built-in Cloud Live Sync.', 'info');
           return;
         }
         try {
@@ -1822,10 +2298,11 @@
           if (!parsed.apiKey || !parsed.projectId) throw new Error('Missing apiKey or projectId');
           storage.set('pulsechat_firebase_config', JSON.stringify(parsed, null, 2));
           state.firebaseConfig = parsed;
-          $('sync-status-badge').textContent = '● Firebase Saved';
-          $('login-mode-label').textContent = `Firebase Ready (${parsed.projectId})`;
+          $('sync-status-badge').textContent = '● Firebase Live';
+          $('login-mode-label').textContent = `Firebase Live (${parsed.projectId})`;
+          startLiveCloudPolling();
           closeFirebaseModal();
-          showToast('Firebase config saved!', 'success');
+          showToast('Custom Firebase live sync connected!', 'success');
         } catch (err) {
           showToast('Invalid JSON. Include apiKey and projectId.', 'error');
         }
@@ -1835,10 +2312,10 @@
         storage.remove('pulsechat_firebase_config');
         state.firebaseConfig = null;
         $('firebase-config-input').value = '';
-        $('sync-status-badge').textContent = '● Ready';
-        $('login-mode-label').textContent = 'Connect Firebase for Real Multi-User Chat';
+        $('sync-status-badge').textContent = '● Cloud Live';
+        $('login-mode-label').textContent = 'Cloud Sync Active • Optional Custom Firebase';
         closeFirebaseModal();
-        showToast('Firebase config cleared.', 'info');
+        showToast('Switched to built-in Cloud Live Sync.', 'info');
       });
 
       // ---------- LIGHTBOX & LOGOUT ----------
@@ -1856,36 +2333,39 @@
       $('btn-logout').addEventListener('click', () => {
         if (state.voice.joined) leaveVoiceRoom();
         state.me = null;
-        storage.remove('pulsechat_v2_me');
+        storage.remove('pulsechat_v4_me');
         showScreen('login');
-        showToast('Signed out.', 'info');
+        showToast('Signed out. You can log in with another account.', 'info');
       });
 
       // ---------- INIT ----------
-      document.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('DOMContentLoaded', async () => {
         buildEmojiGrid();
         updateDeviceIndicator();
+        state.sidebarCollapsed = !isDesktop();
+        applySidebarState();
 
         const savedFb = storage.get('pulsechat_firebase_config');
         if (savedFb) {
           try {
             state.firebaseConfig = JSON.parse(savedFb);
-            $('sync-status-badge').textContent = '● Firebase Saved';
-            $('login-mode-label').textContent = `Firebase Ready (${state.firebaseConfig.projectId})`;
+            $('sync-status-badge').textContent = '● Firebase Live';
+            $('login-mode-label').textContent = `Firebase Live (${state.firebaseConfig.projectId})`;
           } catch (e) {}
         }
 
-        // Restore saved users/messages if present
         try {
-          const savedUsers = storage.get('pulsechat_v2_users');
+          const savedUsers = storage.get('pulsechat_v4_users');
           if (savedUsers) state.users = JSON.parse(savedUsers);
-          const savedMsgs = storage.get('pulsechat_v2_messages');
+          const savedMsgs = storage.get('pulsechat_v4_messages');
           if (savedMsgs) state.messages = { public: [], ...JSON.parse(savedMsgs) };
-          const savedMe = storage.get('pulsechat_v2_me');
+          const savedMe = storage.get('pulsechat_v4_me');
           if (savedMe) {
             state.me = JSON.parse(savedMe);
+            await hydrateAllSavedMedia();
             showScreen('app');
             renderAll();
+            startLiveCloudPolling();
             return;
           }
         } catch (e) {}
