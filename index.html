@@ -3,218 +3,1177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clock Themes</title>
+  <title>T900 Watch Wallpaper Studio</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@500;700;800&display=swap');
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #00a8ff;
+      --primary-glow: rgba(0, 168, 255, 0.45);
+      --bg-dark: #040914;
+      --bg-card: #0a1529;
+      --text: #f0f6ff;
+      --muted: #8aa2c8;
+      --border: #173058;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
     body {
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #000;
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      transition: background 0.4s ease;
+      background: radial-gradient(circle at top, #0c2142 0%, var(--bg-dark) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Clock Container */
-    .clock-stage {
-      flex: 1;
-      width: 100%;
+    /* Top Nav */
+    nav {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      position: relative;
-      user-select: none;
+      padding: 14px 5%;
+      background: rgba(4, 9, 20, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+    .logo { font-weight: 800; font-size: 1.2rem; color: var(--primary); letter-spacing: 1px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 10px; }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { background: var(--primary); color: #000; }
 
-    /* ================= THEME 1: Outline Stacked (Photo 1) ================= */
-    body.theme-1 {
-      background: #000000;
-    }
-    body.theme-1 .clock-wrap {
+    .bt-btn {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      line-height: 0.88;
-      position: relative;
-    }
-    body.theme-1 .hours,
-    body.theme-1 .minutes {
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(9rem, 32vh, 17rem);
-      color: transparent;
-      letter-spacing: 2px;
-    }
-    body.theme-1 .hours {
-      -webkit-text-stroke: 2.5px #7c8cff;
-    }
-    body.theme-1 .minutes {
-      -webkit-text-stroke: 2.5px #ffffff;
-    }
-    body.theme-1 .date-label {
-      position: absolute;
-      top: 12px;
-      right: -46px;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      border: 1.5px solid #7c8cff;
-      color: #c7d0ff;
-      padding: 8px 4px;
+      gap: 8px;
+      padding: 8px 14px;
       border-radius: 20px;
-      font-size: 0.78rem;
+      border: 1px solid var(--primary);
+      background: rgba(0, 168, 255, 0.15);
+      color: var(--text);
       font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
     }
+    .bt-btn:hover { background: var(--primary); color: #000; }
+    .bt-btn.connected { background: #00d26a; border-color: #00d26a; color: #000; }
 
-    /* ================= THEME 2: Tall Glass (Photo 2) ================= */
-    body.theme-2 {
-      background: radial-gradient(circle at 20% 20%, #d4b29a 0%, #6b5359 45%, #1c1926 100%);
-    }
-    body.theme-2 .clock-wrap {
+    /* Hero Section */
+    .hero {
+      min-height: 55vh;
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
     }
-    body.theme-2 .hours,
-    body.theme-2 .minutes {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(8.5rem, 28vh, 15rem);
-      line-height: 0.9;
-      letter-spacing: -2px;
-      color: rgba(255, 255, 255, 0.88);
-      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-      transform: scaleY(1.35);
-    }
-    body.theme-2 .date-label {
-      position: absolute;
-      top: 16%;
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.9);
-      letter-spacing: 1px;
-    }
-
-    /* ================= THEME 3: Depth Mono (Photo 3) ================= */
-    body.theme-3 {
-      background: linear-gradient(180deg, #1b1d21 0%, #5c636e 48%, #d7dde5 100%);
-    }
-    body.theme-3 .clock-wrap {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12vh;
-    }
-    body.theme-3 .hours,
-    body.theme-3 .minutes {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(9rem, 30vh, 16rem);
-      line-height: 0.85;
-      letter-spacing: 2px;
-      transform: scaleY(1.35);
-      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.2) 85%, transparent 100%);
+    .hero h1 {
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      background: linear-gradient(180deg, #ffffff 10%, var(--primary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 28px var(--primary-glow));
     }
-    body.theme-3 .date-label {
-      position: absolute;
-      bottom: 24%;
-      font-size: 0.9rem;
+    .hero p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 580px;
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
+    .hero-btn {
+      padding: 12px 26px;
+      background: var(--primary);
+      color: #000;
       font-weight: 700;
-      color: #111;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.55);
-      padding: 6px 14px;
-      border-radius: 20px;
-      backdrop-filter: blur(6px);
-    }
-
-    /* Bottom Theme Switcher Bar */
-    .switcher {
-      position: fixed;
-      bottom: 24px;
-      display: flex;
-      gap: 10px;
-      background: rgba(15, 15, 20, 0.72);
-      backdrop-filter: blur(12px);
-      padding: 8px 12px;
-      border-radius: 30px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      z-index: 20;
-    }
-    .switcher button {
-      background: transparent;
-      color: #ccc;
       border: none;
-      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      box-shadow: 0 0 22px var(--primary-glow);
+      transition: 0.2s;
+    }
+    .hero-btn.outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--primary);
+      box-shadow: none;
+    }
+    .hero-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 20px;
+    }
+    .section-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+
+    /* 8 Boxes Grid (4 Top, 4 Bottom) */
+    .wallpaper-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .wallpaper-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .wallpaper-grid { grid-template-columns: 1fr; } }
+
+    .wall-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      font-size: 0.85rem;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.25s;
+    }
+    .wall-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5), 0 0 18px var(--primary-glow);
+    }
+    .wall-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 320 / 385;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 2px solid rgba(255,255,255,0.08);
+    }
+    .wall-preview canvas { width: 100%; height: 100%; display: block; }
+    .wall-name { font-weight: 700; font-size: 0.92rem; text-align: center; }
+    .card-actions { display: flex; gap: 8px; }
+    .btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #10203d;
+      color: var(--text);
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
     }
-    .switcher button.active,
-    .switcher button:hover {
-      background: #ffffff;
-      color: #000000;
+    .btn:hover { background: var(--primary); color: #000; border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #000; border-color: var(--primary); }
+    .btn.active-pill { background: var(--primary); color: #000; border-color: var(--primary); }
+
+    /* Customizer & Your Wallpaper Panel */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .panel { grid-template-columns: 1fr; justify-items: center; } }
+
+    .watch-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 84px;
+    }
+    .watch-frame {
+      position: relative;
+      width: 280px;
+      height: 337px; /* T900 320x385 ratio */
+      background: #111827;
+      border-radius: 48px;
+      padding: 12px;
+      box-shadow: 0 0 0 4px #334155, 0 20px 40px rgba(0,0,0,0.7);
+      user-select: none;
+    }
+    .watch-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #000;
+      cursor: grab;
+    }
+    .watch-screen canvas,
+    .watch-screen img,
+    .watch-screen video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* ================= DRAGGABLE CLOCK & 3 CLOCK THEMES ================= */
+    .draggable-clock {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%) scale(1);
+      cursor: move;
+      z-index: 10;
+      touch-action: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    /* Clock Theme 1: Outline Stacked (Photo 1) */
+    .draggable-clock.clk-theme-1 .clk-nums {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.86;
+      position: relative;
+    }
+    .draggable-clock.clk-theme-1 .clk-hh,
+    .draggable-clock.clk-theme-1 .clk-mm {
+      font-family: 'Anton', sans-serif;
+      font-size: 92px;
+      color: transparent;
+      letter-spacing: 2px;
+    }
+    .draggable-clock.clk-theme-1 .clk-hh {
+      -webkit-text-stroke: 2px var(--clk-accent, #7c8cff);
+    }
+    .draggable-clock.clk-theme-1 .clk-mm {
+      -webkit-text-stroke: 2px var(--clk-color, #ffffff);
+    }
+    .draggable-clock.clk-theme-1 .clk-date {
+      position: absolute;
+      top: 6px;
+      right: -28px;
+      writing-mode: vertical-rl;
+      border: 1.5px solid var(--clk-accent, #7c8cff);
+      color: #dce2ff;
+      padding: 5px 2px;
+      border-radius: 12px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Clock Theme 2: Tall Glass (Photo 2) */
+    .draggable-clock.clk-theme-2 .clk-nums {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+    }
+    .draggable-clock.clk-theme-2 .clk-hh,
+    .draggable-clock.clk-theme-2 .clk-mm {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 86px;
+      line-height: 0.9;
+      letter-spacing: -1px;
+      color: var(--clk-color, #ffffff);
+      opacity: 0.9;
+      transform: scaleY(1.32);
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .draggable-clock.clk-theme-2 .clk-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 14px;
+      letter-spacing: 0.8px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    /* Clock Theme 3: Depth Fade Mono (Photo 3) */
+    .draggable-clock.clk-theme-3 .clk-nums {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+    }
+    .draggable-clock.clk-theme-3 .clk-hh,
+    .draggable-clock.clk-theme-3 .clk-mm {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 92px;
+      line-height: 0.85;
+      letter-spacing: 2px;
+      transform: scaleY(1.35);
+      background: linear-gradient(180deg, var(--clk-color, #ffffff) 10%, rgba(255,255,255,0.22) 82%, transparent 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .draggable-clock.clk-theme-3 .clk-date {
+      order: 2;
+      margin-top: 18px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px 10px;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .editor-hint { font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+    .controls-grid { width: 100%; display: grid; gap: 14px; }
+    .control-row { display: flex; flex-direction: column; gap: 6px; }
+    .control-row label { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+    .control-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    input[type="color"] { width: 42px; height: 32px; border: none; background: transparent; cursor: pointer; }
+    select, input[type="file"] {
+      background: #061022;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      max-width: 100%;
+    }
+
+    /* Sub Boxes */
+    .sub-box {
+      background: rgba(0, 168, 255, 0.08);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .sub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .enhancer-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--primary);
+      color: #000;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) { .slider-pair { grid-template-columns: 1fr; } }
+
+    /* Bluetooth Progress Bar */
+    .bt-status-box {
+      background: #061022;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bt-log { font-size: 0.84rem; color: var(--primary); font-weight: 600; }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #10203d;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.15s;
+    }
+
+    /* Website Theme Switcher */
+    .theme-pills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .theme-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .theme-pill:hover { border-color: var(--primary); transform: scale(1.03); }
+    .dot { width: 14px; height: 14px; border-radius: 50%; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
     }
   </style>
 </head>
-<body class="theme-1">
+<body>
 
-  <div class="clock-stage">
-    <div class="date-label" id="dateText">TUESDAY</div>
-    <div class="clock-wrap">
-      <div class="hours" id="hours">12</div>
-      <div class="minutes" id="minutes">08</div>
+  <!-- Hidden GPU-Accelerated SVG Sharpening Filter for 1080p / 4K / 8K Enhancement -->
+  <svg style="position:absolute;width:0;height:0;pointer-events:none;">
+    <defs>
+      <filter id="autoSharpenFilter">
+        <feConvolveMatrix id="sharpenMatrix" order="3" preserveAlpha="true"
+          kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <nav>
+    <div class="logo">T900 STUDIO</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#gallery">Wallpapers</a>
+        <a href="#customizer">Customize</a>
+        <a href="#themes">Themes</a>
+      </div>
+      <button class="bt-btn" id="btConnectBtn" onclick="connectWatch()">
+        <span>📡</span> <span id="btBtnText">Connect Watch</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Big Welcome Hero -->
+  <div class="hero">
+    <h1>WELCOME</h1>
+    <p>T900 Smartwatch Wallpaper Gallery, Custom Clock Themes, Auto 1080p/4K/8K Photo Enhancer & Direct Bluetooth Sync Studio.</p>
+    <div class="hero-actions">
+      <button class="hero-btn" onclick="document.getElementById('gallery').scrollIntoView()">Explore Wallpapers ↓</button>
+      <button class="hero-btn outline" onclick="connectWatch()">Pair T900 Bluetooth</button>
     </div>
   </div>
 
-  <!-- Simple Theme Switch Buttons -->
-  <div class="switcher">
-    <button class="active" onclick="setClockTheme(1, this)">Theme 1</button>
-    <button onclick="setClockTheme(2, this)">Theme 2</button>
-    <button onclick="setClockTheme(3, this)">Theme 3</button>
-  </div>
+  <!-- 8 Boxes Wallpaper Grid (4 Top, 4 Bottom) -->
+  <section id="gallery">
+    <h2 class="section-title">Watch Wallpaper Collection (8 Presets)</h2>
+    <p class="section-sub">All wallpapers match the T900 screen ratio (320×385). Customize the clock or send directly to your connected watch.</p>
+    <div class="wallpaper-grid" id="wallpaperGrid"></div>
+  </section>
+
+  <!-- Customize + Your Wallpaper Studio -->
+  <section id="customizer">
+    <h2 class="section-title">Customize & Your Wallpaper (Live + Auto 4K/8K Photo)</h2>
+    <p class="section-sub">Switch between the 3 custom clock themes on your T900 screen, upload any photo or live video, drag the clock, and send via Bluetooth.</p>
+
+    <div class="panel">
+      <div class="watch-stage-wrap">
+        <div class="watch-frame">
+          <div class="watch-screen" id="watchScreen">
+            <canvas id="editorCanvas" width="320" height="385"></canvas>
+            <img id="userImg" style="display:none;" alt="" />
+            <video id="userVideo" style="display:none;" autoplay loop muted playsinline></video>
+
+            <!-- Draggable Multi-Theme Watch Clock -->
+            <div class="draggable-clock clk-theme-1" id="dragClock">
+              <div class="clk-date" id="clkDate">TUESDAY</div>
+              <div class="clk-nums">
+                <span class="clk-hh" id="clkHH">12</span>
+                <span class="clk-mm" id="clkMM">11</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="editor-hint">💡 Drag & move the clock anywhere on the T900 screen</div>
+      </div>
+
+      <div class="controls-grid">
+        <!-- CLOCK THEME SWITCHER (The 3 Themes from your photos) -->
+        <div class="sub-box">
+          <div class="sub-head">
+            <span>🕒 Clock Themes (Tap to Switch)</span>
+            <label style="font-weight:500;font-size:0.82rem;"><input type="checkbox" id="showClock" checked /> Show Clock</label>
+          </div>
+
+          <div class="control-inline">
+            <button class="btn active-pill" id="clkBtn1" onclick="setClockStyle(1)">Theme 1: Outline Stack</button>
+            <button class="btn" id="clkBtn2" onclick="setClockStyle(2)">Theme 2: Tall Glass</button>
+            <button class="btn" id="clkBtn3" onclick="setClockStyle(3)">Theme 3: Depth Fade</button>
+          </div>
+
+          <div class="control-inline">
+            <label style="font-size:0.82rem;color:var(--muted);">Color:</label>
+            <input type="color" id="clockColor" value="#ffffff" />
+            <label style="font-size:0.82rem;color:var(--muted);">Accent:</label>
+            <input type="color" id="clockAccent" value="#7c8cff" />
+            <select id="clockFormat">
+              <option value="24">24-Hour</option>
+              <option value="12">12-Hour</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label>Clock Size</label>
+            <input type="range" id="clockScale" min="0.55" max="1.35" step="0.05" value="1" />
+          </div>
+        </div>
+
+        <!-- Your Wallpaper Upload -->
+        <div class="control-row">
+          <label>📁 Your Wallpaper Upload (Photo or Live Video)</label>
+          <input type="file" id="fileUpload" accept="image/*,video/*" />
+        </div>
+
+        <!-- Auto 1080p / 4K / 8K Photo Enhancer -->
+        <div class="sub-box" style="border-color: var(--border);">
+          <div class="sub-head">
+            <label style="color:#fff;">
+              <input type="checkbox" id="autoEnhanceToggle" checked /> ✨ Auto Quality Enhancer (Photo)
+            </label>
+            <span class="enhancer-badge" id="qualityBadge">Ready: Auto 4K</span>
+          </div>
+
+          <div class="control-inline">
+            <select id="targetRes">
+              <option value="1080p">1080p Full HD (1920px)</option>
+              <option value="4k" selected>4K Ultra HD (3840px)</option>
+              <option value="8k">8K Extreme HD (7680px)</option>
+            </select>
+            <button class="btn" style="flex:0 0 auto;" onclick="downloadEnhancedMaster()">⬇️ Save Enhanced 1080p/4K/8K</button>
+          </div>
+
+          <div class="slider-pair">
+            <div class="control-row">
+              <label>Sharpness / Clarity</label>
+              <input type="range" id="sharpRange" min="0" max="1.2" step="0.05" value="0.45" />
+            </div>
+            <div class="control-row">
+              <label>Color & Contrast Boost</label>
+              <input type="range" id="vibranceRange" min="1" max="1.5" step="0.05" value="1.15" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label>📐 Auto Watch Ratio Fit & Zoom (320×385)</label>
+          <div class="control-inline">
+            <select id="fitMode">
+              <option value="cover">Auto Cover (Fill Screen)</option>
+              <option value="contain">Contain (Show Full)</option>
+            </select>
+            <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1" />
+          </div>
+        </div>
+
+        <div class="bt-status-box">
+          <div class="bt-log" id="btStatusText">Bluetooth: Not Connected</div>
+          <div class="progress-track"><div class="progress-fill" id="btProgress"></div></div>
+        </div>
+
+        <div class="control-inline">
+          <button class="btn btn-primary" onclick="pushCustomizedToWatch()">📡 Send to Watch (Bluetooth)</button>
+          <button class="btn" onclick="resetClockPos()">↺ Center Clock</button>
+          <button class="btn" onclick="fallbackDownload()">💾 Watch PNG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Theme Option -->
+  <section id="themes">
+    <h2 class="section-title">Custom Website Theme</h2>
+    <p class="section-sub">Switch the website accent color and background style anytime.</p>
+    <div class="theme-pills">
+      <button class="theme-pill" onclick="setTheme('#00a8ff','#040914','#0a1529')"><span class="dot" style="background:#00a8ff"></span>Electric Blue (Default)</button>
+      <button class="theme-pill" onclick="setTheme('#a855f7','#0b0514','#180b29')"><span class="dot" style="background:#a855f7"></span>Gojo Purple</button>
+      <button class="theme-pill" onclick="setTheme('#00ff88','#03100a','#082115')"><span class="dot" style="background:#00ff88"></span>Matrix Green</button>
+      <button class="theme-pill" onclick="setTheme('#ff6b00','#120802','#241106')"><span class="dot" style="background:#ff6b00"></span>Ultra Orange</button>
+      <button class="theme-pill" onclick="setTheme('#38bdf8','#000000','#090d16')"><span class="dot" style="background:#000;border:1px solid #38bdf8"></span>AMOLED Black</button>
+    </div>
+  </section>
+
+  <footer>T900 Watch Wallpaper Studio • Custom Clock Themes + Auto 1080p/4K/8K Enhancer + Web Bluetooth</footer>
 
   <script>
-    let currentTheme = 1;
+    // 8 Built-in Watch Wallpapers (4 top, 4 bottom)
+    const presetList = [
+      { id: 'cyberBlue', name: '1. Cyber Blue Waves' },
+      { id: 'gojoAura',  name: '2. Hollow Purple Aura' },
+      { id: 'matrix',    name: '3. Matrix Digital Rain' },
+      { id: 'grid',      name: '4. Tron Blue Grid' },
+      { id: 'aurora',    name: '5. Deep Ocean Aurora' },
+      { id: 'stars',     name: '6. Space Warp' },
+      { id: 'plasma',    name: '7. Electric Rings' },
+      { id: 'fire',      name: '8. Ultra Blaze' }
+    ];
 
-    function updateClock() {
+    let activePreset = 'cyberBlue';
+    let userMediaType = null;
+    let clockTheme = 1;
+
+    // --- CLOCK THEME SWITCHER & LIVE UPDATE ---
+    const dragClock = document.getElementById('dragClock');
+    const clkHH = document.getElementById('clkHH');
+    const clkMM = document.getElementById('clkMM');
+    const clkDate = document.getElementById('clkDate');
+
+    function setClockStyle(num) {
+      clockTheme = num;
+      dragClock.className = 'draggable-clock clk-theme-' + num;
+      [1, 2, 3].forEach(i => {
+        document.getElementById('clkBtn' + i).classList.toggle('active-pill', i === num);
+      });
+      updateClockText();
+    }
+
+    function updateClockText() {
       const now = new Date();
-      const h = String(now.getHours()).padStart(2, '0');
+      let h = now.getHours();
       const m = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('hours').textContent = h;
-      document.getElementById('minutes').textContent = m;
+      if (document.getElementById('clockFormat').value === '12') {
+        h = h % 12 || 12;
+      }
+      clkHH.textContent = String(h).padStart(2, '0');
+      clkMM.textContent = m;
 
-      const dateEl = document.getElementById('dateText');
-      if (currentTheme === 1) {
-        dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long' });
+      if (clockTheme === 1) {
+        clkDate.textContent = now.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase();
       } else {
-        dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        clkDate.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+    }
+    setInterval(updateClockText, 1000);
+    updateClockText();
+
+    document.getElementById('showClock').addEventListener('change', e => {
+      dragClock.style.display = e.target.checked ? 'flex' : 'none';
+    });
+    document.getElementById('clockColor').addEventListener('input', e => {
+      dragClock.style.setProperty('--clk-color', e.target.value);
+    });
+    document.getElementById('clockAccent').addEventListener('input', e => {
+      dragClock.style.setProperty('--clk-accent', e.target.value);
+    });
+    document.getElementById('clockScale').addEventListener('input', e => {
+      dragClock.style.transform = `translate(-50%, -50%) scale(${e.target.value})`;
+    });
+    document.getElementById('clockFormat').addEventListener('change', updateClockText);
+
+    // Drag & Move Clock inside T900 Screen
+    const screen = document.getElementById('watchScreen');
+    let isDragging = false;
+    function moveClock(clientX, clientY) {
+      const rect = screen.getBoundingClientRect();
+      const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+      const y = Math.max(0, Math.min(clientY - rect.top, rect.height));
+      dragClock.style.left = (x / rect.width) * 100 + '%';
+      dragClock.style.top = (y / rect.height) * 100 + '%';
+    }
+    dragClock.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragClock.setPointerCapture(e.pointerId);
+    });
+    dragClock.addEventListener('pointermove', (e) => {
+      if (isDragging) moveClock(e.clientX, e.clientY);
+    });
+    dragClock.addEventListener('pointerup', () => isDragging = false);
+
+    function resetClockPos() {
+      dragClock.style.left = '50%';
+      dragClock.style.top = '48%';
+    }
+
+    // --- WEB BLUETOOTH ---
+    let btDevice = null;
+    let btWriteChar = null;
+
+    const COMMON_WATCH_SERVICES = [
+      '0000feea-0000-1000-8000-00805f9b34fb',
+      '0000fff0-0000-1000-8000-00805f9b34fb',
+      '0000ffe0-0000-1000-8000-00805f9b34fb',
+      '6e400001-b5a3-f393-e0a9-e50e24dcca9e',
+      '00006006-0000-1000-8000-00805f9b34fb'
+    ];
+
+    function setBtLog(msg, percent = null) {
+      document.getElementById('btStatusText').textContent = msg;
+      if (percent !== null) {
+        document.getElementById('btProgress').style.width = percent + '%';
       }
     }
 
-    function setClockTheme(num, btn) {
-      currentTheme = num;
-      document.body.className = 'theme-' + num;
-      document.querySelectorAll('.switcher button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      updateClock();
+    async function connectWatch() {
+      if (!navigator.bluetooth) {
+        setBtLog('Web Bluetooth is not supported in this browser. Use Chrome/Edge over HTTPS.');
+        alert('Web Bluetooth requires Chrome or Edge on HTTPS (like GitHub Pages).');
+        return;
+      }
+      try {
+        setBtLog('Scanning for T900 Smartwatch...', 10);
+        btDevice = await navigator.bluetooth.requestDevice({
+          acceptAllDevices: true,
+          optionalServices: COMMON_WATCH_SERVICES
+        });
+
+        setBtLog(`Connecting to ${btDevice.name || 'Smartwatch'}...`, 35);
+        const server = await btDevice.gatt.connect();
+        const services = await server.getPrimaryServices();
+
+        btWriteChar = null;
+        for (const service of services) {
+          const chars = await service.getCharacteristics();
+          for (const ch of chars) {
+            if (ch.properties.write || ch.properties.writeWithoutResponse) {
+              btWriteChar = ch;
+              break;
+            }
+          }
+          if (btWriteChar) break;
+        }
+
+        const btn = document.getElementById('btConnectBtn');
+        btn.classList.add('connected');
+        document.getElementById('btBtnText').textContent = btDevice.name || 'Connected';
+
+        if (btWriteChar) {
+          setBtLog(`Connected to ${btDevice.name || 'Watch'}! Ready to push wallpapers.`, 100);
+        } else {
+          setBtLog(`Connected to ${btDevice.name || 'Watch'}, but no open writable GATT characteristic found.`, 100);
+        }
+
+        btDevice.addEventListener('gattserverdisconnected', () => {
+          btn.classList.remove('connected');
+          document.getElementById('btBtnText').textContent = 'Connect Watch';
+          btWriteChar = null;
+          setBtLog('Bluetooth: Watch disconnected.', 0);
+        });
+      } catch (err) {
+        setBtLog(`Bluetooth Error: ${err.message}`, 0);
+      }
     }
 
-    setInterval(updateClock, 1000);
-    updateClock();
+    function canvasToRGB565(canvas) {
+      const ctx = canvas.getContext('2d');
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const buffer = new Uint8Array(canvas.width * canvas.height * 2);
+      let j = 0;
+      for (let i = 0; i < imgData.length; i += 4) {
+        const r = imgData[i] >> 3;
+        const g = imgData[i + 1] >> 2;
+        const b = imgData[i + 2] >> 3;
+        const rgb565 = (r << 11) | (g << 5) | b;
+        buffer[j++] = (rgb565 >> 8) & 0xff;
+        buffer[j++] = rgb565 & 0xff;
+      }
+      return buffer;
+    }
+
+    async function sendCanvasViaBluetooth(canvas) {
+      if (!btDevice || !btDevice.gatt.connected) {
+        await connectWatch();
+      }
+      if (!btWriteChar) {
+        setBtLog('Cannot push: Watch has no open writable Bluetooth channel. Use Watch PNG if needed.', 0);
+        return;
+      }
+
+      try {
+        setBtLog('Encoding 320×385 wallpaper to RGB565...', 5);
+        const data = canvasToRGB565(canvas);
+        const chunkSize = 180;
+        const totalChunks = Math.ceil(data.length / chunkSize);
+
+        for (let i = 0; i < totalChunks; i++) {
+          const slice = data.slice(i * chunkSize, (i + 1) * chunkSize);
+          if (btWriteChar.properties.writeWithoutResponse) {
+            await btWriteChar.writeValueWithoutResponse(slice);
+          } else {
+            await btWriteChar.writeValue(slice);
+          }
+          if (i % 15 === 0 || i === totalChunks - 1) {
+            const pct = Math.round(((i + 1) / totalChunks) * 100);
+            setBtLog(`Sending to Watch... ${pct}%`, pct);
+          }
+        }
+        setBtLog('Wallpaper transfer complete! Check your watch screen.', 100);
+      } catch (err) {
+        setBtLog(`Transfer failed: ${err.message}`, 0);
+      }
+    }
+
+    // --- AUTO 1080p / 4K / 8K PHOTO ENHANCER ---
+    const userImg = document.getElementById('userImg');
+    const userVideo = document.getElementById('userVideo');
+    const sharpenMatrix = document.getElementById('sharpenMatrix');
+
+    function getEnhanceFilterString() {
+      const enabled = document.getElementById('autoEnhanceToggle').checked;
+      if (!enabled) return 'none';
+      const s = parseFloat(document.getElementById('sharpRange').value);
+      const v = parseFloat(document.getElementById('vibranceRange').value);
+      const center = (1 + 4 * s).toFixed(2);
+      const edge = (-s).toFixed(2);
+      sharpenMatrix.setAttribute('kernelMatrix', `0 ${edge} 0 ${edge} ${center} ${edge} 0 ${edge} 0`);
+      const contrast = (1 + (v - 1) * 0.45).toFixed(2);
+      const sharpPart = s > 0 ? 'url(#autoSharpenFilter) ' : '';
+      return `${sharpPart}contrast(${contrast}) saturate(${v.toFixed(2)})`;
+    }
+
+    function updateEnhancePreview() {
+      const resLabel = document.getElementById('targetRes').value.toUpperCase();
+      const enabled = document.getElementById('autoEnhanceToggle').checked;
+      userImg.style.filter = getEnhanceFilterString();
+
+      const badge = document.getElementById('qualityBadge');
+      if (userMediaType === 'image' && userImg.naturalWidth) {
+        badge.textContent = enabled
+          ? `${userImg.naturalWidth}×${userImg.naturalHeight} → Auto ${resLabel}`
+          : `Original: ${userImg.naturalWidth}×${userImg.naturalHeight}`;
+      } else {
+        badge.textContent = enabled ? `Ready: Auto ${resLabel}` : 'Enhancer Off';
+      }
+    }
+
+    ['autoEnhanceToggle', 'targetRes', 'sharpRange', 'vibranceRange'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateEnhancePreview);
+      document.getElementById(id).addEventListener('change', updateEnhancePreview);
+    });
+
+    function downloadEnhancedMaster() {
+      if (userMediaType !== 'image' || !userImg.complete || !userImg.naturalWidth) {
+        alert('Please upload a photo first to save in 1080p / 4K / 8K quality.');
+        return;
+      }
+      const mode = document.getElementById('targetRes').value;
+      const targetLongEdge = mode === '8k' ? 7680 : mode === '4k' ? 3840 : 1920;
+
+      const ratio = userImg.naturalWidth / userImg.naturalHeight;
+      let outW, outH;
+      if (ratio >= 1) {
+        outW = targetLongEdge;
+        outH = Math.round(targetLongEdge / ratio);
+      } else {
+        outH = targetLongEdge;
+        outW = Math.round(targetLongEdge * ratio);
+      }
+
+      const badge = document.getElementById('qualityBadge');
+      badge.textContent = `Rendering ${outW}×${outH}...`;
+
+      setTimeout(() => {
+        const c = document.createElement('canvas');
+        c.width = outW;
+        c.height = outH;
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.filter = getEnhanceFilterString();
+        ctx.drawImage(userImg, 0, 0, outW, outH);
+
+        c.toBlob((blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.download = `Enhanced_${mode.toUpperCase()}_${outW}x${outH}.jpg`;
+          a.href = url;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          updateEnhancePreview();
+        }, 'image/jpeg', 0.95);
+      }, 60);
+    }
+
+    // --- 8 PRESET WALLPAPERS ---
+    function drawPreset(ctx, id, t) {
+      const w = 320, h = 385;
+      if (id === 'cyberBlue') {
+        ctx.fillStyle = 'rgba(3, 10, 26, 0.2)';
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.strokeStyle = i % 2 === 0 ? '#00a8ff' : '#00f2fe';
+          ctx.lineWidth = 3;
+          for (let x = 0; x <= w; x += 10) {
+            const y = h / 2 + Math.sin(x * 0.02 + t + i * 0.9) * (45 + i * 15);
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      } else if (id === 'gojoAura') {
+        ctx.fillStyle = '#070514';
+        ctx.fillRect(0, 0, w, h);
+        const g = ctx.createRadialGradient(w/2, h/2, 10, w/2, h/2, 140 + Math.sin(t*2)*20);
+        g.addColorStop(0, '#fff');
+        g.addColorStop(0.25, '#00d4ff');
+        g.addColorStop(0.65, '#6b21a8');
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (id === 'matrix') {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#00ff88';
+        ctx.font = 'bold 14px monospace';
+        for (let x = 8; x < w; x += 18) {
+          const y = ((t * 90 + x * 13) % h);
+          ctx.fillText(Math.random() > 0.5 ? '1' : '0', x, y);
+        }
+      } else if (id === 'grid') {
+        ctx.fillStyle = '#030816';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(0,168,255,0.45)';
+        ctx.lineWidth = 1.5;
+        const offset = (t * 40) % 32;
+        for (let x = 0; x <= w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = offset; y <= h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      } else if (id === 'aurora') {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#021024');
+        g.addColorStop(0.5 + Math.sin(t)*0.2, '#005b96');
+        g.addColorStop(1, '#00c6ff');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (id === 'stars') {
+        ctx.fillStyle = 'rgba(2, 6, 18, 0.35)';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff';
+        for (let i = 0; i < 40; i++) {
+          const angle = i * 2.3;
+          const r = ((t * 60 + i * 17) % 210);
+          ctx.fillRect(w/2 + Math.cos(angle)*r, h/2 + Math.sin(angle)*r, 2.5, 2.5);
+        }
+      } else if (id === 'plasma') {
+        ctx.fillStyle = '#040914';
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 1; i <= 4; i++) {
+          ctx.beginPath();
+          ctx.strokeStyle = i % 2 === 0 ? '#00a8ff' : '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.arc(w/2, h/2, (i * 32 + Math.sin(t*2 + i)*12), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (id === 'fire') {
+        ctx.fillStyle = '#120400';
+        ctx.fillRect(0, 0, w, h);
+        const g = ctx.createRadialGradient(w/2, h*0.8, 10, w/2, h*0.5, 190 + Math.sin(t*3)*15);
+        g.addColorStop(0, '#ffdd00');
+        g.addColorStop(0.4, '#ff5500');
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+    }
+
+    const grid = document.getElementById('wallpaperGrid');
+    const cardCanvases = [];
+
+    presetList.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'wall-card';
+      card.innerHTML = `
+        <div class="wall-preview"><canvas width="320" height="385"></canvas></div>
+        <div class="wall-name">${item.name}</div>
+        <div class="card-actions">
+          <button class="btn" onclick="openInEditor('${item.id}')">Customize</button>
+          <button class="btn btn-primary" onclick="quickPush('${item.id}')">📡 Send</button>
+        </div>
+      `;
+      grid.appendChild(card);
+      cardCanvases.push({ id: item.id, canvas: card.querySelector('canvas') });
+    });
+
+    const editorCanvas = document.getElementById('editorCanvas');
+    const eCtx = editorCanvas.getContext('2d');
+
+    let timeTick = 0;
+    function loop() {
+      timeTick += 0.03;
+      cardCanvases.forEach(c => drawPreset(c.canvas.getContext('2d'), c.id, timeTick));
+      if (!userMediaType) {
+        drawPreset(eCtx, activePreset, timeTick);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    function openInEditor(id) {
+      userMediaType = null;
+      userImg.style.display = 'none';
+      userVideo.style.display = 'none';
+      editorCanvas.style.display = 'block';
+      activePreset = id;
+      updateEnhancePreview();
+      document.getElementById('customizer').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function quickPush(id) {
+      const temp = document.createElement('canvas');
+      temp.width = 320; temp.height = 385;
+      drawPreset(temp.getContext('2d'), id, timeTick);
+      document.getElementById('customizer').scrollIntoView({ behavior: 'smooth' });
+      await sendCanvasViaBluetooth(temp);
+    }
+
+    // Upload Photo or Live Video
+    document.getElementById('fileUpload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      editorCanvas.style.display = 'none';
+      if (file.type.startsWith('video/')) {
+        userMediaType = 'video';
+        userImg.style.display = 'none';
+        userVideo.src = url;
+        userVideo.style.display = 'block';
+        updateEnhancePreview();
+      } else {
+        userMediaType = 'image';
+        userVideo.style.display = 'none';
+        userImg.onload = () => updateEnhancePreview();
+        userImg.src = url;
+        userImg.style.display = 'block';
+      }
+      applyFitZoom();
+    });
+
+    function applyFitZoom() {
+      const fit = document.getElementById('fitMode').value;
+      const zoom = document.getElementById('zoomRange').value;
+      [userImg, userVideo].forEach(el => {
+        el.style.objectFit = fit;
+        el.style.transform = `scale(${zoom})`;
+      });
+    }
+    document.getElementById('fitMode').addEventListener('change', applyFitZoom);
+    document.getElementById('zoomRange').addEventListener('input', applyFitZoom);
+
+    // Render Final 320x385 Canvas (with the active Clock Theme drawn accurately)
+    function renderFinalCanvas() {
+      const out = document.createElement('canvas');
+      out.width = 320; out.height = 385;
+      const ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, 320, 385);
+
+      if (userMediaType === 'image' && userImg.complete) {
+        ctx.save();
+        ctx.filter = getEnhanceFilterString();
+        drawMediaFit(ctx, userImg, userImg.naturalWidth, userImg.naturalHeight);
+        ctx.restore();
+      } else if (userMediaType === 'video' && userVideo.readyState >= 2) {
+        drawMediaFit(ctx, userVideo, userVideo.videoWidth, userVideo.videoHeight);
+      } else {
+        ctx.drawImage(editorCanvas, 0, 0, 320, 385);
+      }
+
+      if (document.getElementById('showClock').checked) {
+        const pxX = (parseFloat(dragClock.style.left || 50) / 100) * 320;
+        const pxY = (parseFloat(dragClock.style.top || 48) / 100) * 385;
+        const scale = parseFloat(document.getElementById('clockScale').value) * 1.15;
+        const mainColor = document.getElementById('clockColor').value;
+        const accentColor = document.getElementById('clockAccent').value;
+        const hh = clkHH.textContent;
+        const mm = clkMM.textContent;
+
+        ctx.save();
+        ctx.translate(pxX, pxY);
+        ctx.scale(scale, scale);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (clockTheme === 1) {
+          ctx.font = '92px "Anton", sans-serif';
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = accentColor;
+          ctx.strokeText(hh, 0, -40);
+          ctx.strokeStyle = mainColor;
+          ctx.strokeText(mm, 0, 42);
+        } else if (clockTheme === 2) {
+          ctx.font = '600 13px "Inter", sans-serif';
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.fillText(clkDate.textContent, 0, -68);
+          ctx.save();
+          ctx.scale(1, 1.32);
+          ctx.font = '86px "Bebas Neue", sans-serif';
+          ctx.fillStyle = mainColor;
+          ctx.globalAlpha = 0.9;
+          ctx.shadowColor = 'rgba(0,0,0,0.45)';
+          ctx.shadowBlur = 16;
+          ctx.fillText(hh + mm, 0, 4);
+          ctx.restore();
+        } else if (clockTheme === 3) {
+          ctx.save();
+          ctx.scale(1, 1.35);
+          ctx.font = '92px "Bebas Neue", sans-serif';
+          const grad = ctx.createLinearGradient(0, -45, 0, 45);
+          grad.addColorStop(0.1, mainColor);
+          grad.addColorStop(0.85, 'rgba(255,255,255,0.2)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = grad;
+          ctx.fillText(hh + ' ' + mm, 0, -4);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+      return out;
+    }
+
+    async function pushCustomizedToWatch() {
+      const finalCanvas = renderFinalCanvas();
+      await sendCanvasViaBluetooth(finalCanvas);
+    }
+
+    function fallbackDownload() {
+      const finalCanvas = renderFinalCanvas();
+      const a = document.createElement('a');
+      a.download = 'T900_Custom_WatchFace.png';
+      a.href = finalCanvas.toDataURL('image/png');
+      a.click();
+    }
+
+    function drawMediaFit(ctx, media, mw, mh) {
+      const zoom = parseFloat(document.getElementById('zoomRange').value);
+      const fit = document.getElementById('fitMode').value;
+      const scale = fit === 'cover'
+        ? Math.max(320 / mw, 385 / mh) * zoom
+        : Math.min(320 / mw, 385 / mh) * zoom;
+      const dw = mw * scale, dh = mh * scale;
+      ctx.drawImage(media, (320 - dw) / 2, (385 - dh) / 2, dw, dh);
+    }
+
+    function setTheme(primary, bgDark, bgCard) {
+      document.documentElement.style.setProperty('--primary', primary);
+      document.documentElement.style.setProperty('--primary-glow', primary + '66');
+      document.documentElement.style.setProperty('--bg-dark', bgDark);
+      document.documentElement.style.setProperty('--bg-card', bgCard);
+    }
   </script>
 </body>
 </html>
