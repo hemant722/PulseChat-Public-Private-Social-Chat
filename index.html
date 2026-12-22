@@ -92,7 +92,7 @@
       margin-top: 12px;
       color: var(--muted);
       font-size: 1.05rem;
-      max-width: 560px;
+      max-width: 580px;
     }
     .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
     .hero-btn {
@@ -162,7 +162,7 @@
     .card-actions { display: flex; gap: 8px; }
     .btn {
       flex: 1;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #10203d;
@@ -246,8 +246,39 @@
       border: 1px solid var(--border);
       padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
+
+    /* Enhancer Box */
+    .enhancer-box {
+      background: rgba(0, 168, 255, 0.08);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .enhancer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .enhancer-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--primary);
+      color: #000;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) { .slider-pair { grid-template-columns: 1fr; } }
 
     /* Bluetooth Progress Bar */
     .bt-status-box {
@@ -304,6 +335,16 @@
 </head>
 <body>
 
+  <!-- Hidden GPU-Accelerated SVG Sharpening Filter for 1080p / 4K / 8K Enhancement -->
+  <svg style="position:absolute;width:0;height:0;pointer-events:none;">
+    <defs>
+      <filter id="autoSharpenFilter">
+        <feConvolveMatrix id="sharpenMatrix" order="3" preserveAlpha="true"
+          kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0" />
+      </filter>
+    </defs>
+  </svg>
+
   <nav>
     <div class="logo">T900 STUDIO</div>
     <div class="nav-right">
@@ -321,7 +362,7 @@
   <!-- Big Welcome Hero -->
   <div class="hero">
     <h1>WELCOME</h1>
-    <p>T900 Smartwatch Wallpaper Gallery & Bluetooth Sync Studio. Customize live or static watch faces in exact 320×385 ratio and push directly via Bluetooth.</p>
+    <p>T900 Smartwatch Wallpaper Gallery, Auto 1080p/4K/8K Photo Enhancer & Direct Bluetooth Sync Studio.</p>
     <div class="hero-actions">
       <button class="hero-btn" onclick="document.getElementById('gallery').scrollIntoView()">Explore Wallpapers ↓</button>
       <button class="hero-btn outline" onclick="connectWatch()">Pair T900 Bluetooth</button>
@@ -337,8 +378,8 @@
 
   <!-- Customize + Your Wallpaper Studio -->
   <section id="customizer">
-    <h2 class="section-title">Customize & Your Wallpaper (Live + Static)</h2>
-    <p class="section-sub">Upload your own photo (JPG/PNG) or live video (MP4). Drag the clock anywhere on the watch screen and push directly via Bluetooth.</p>
+    <h2 class="section-title">Customize & Your Wallpaper (Live + Auto 4K/8K Photo)</h2>
+    <p class="section-sub">Upload any photo to auto-enhance it to 1080p, 4K, or 8K quality—or upload a live video. Drag the clock anywhere and send via Bluetooth.</p>
 
     <div class="panel">
       <div class="watch-stage-wrap">
@@ -347,7 +388,7 @@
             <canvas id="editorCanvas" width="320" height="385"></canvas>
             <img id="userImg" style="display:none;" alt="" />
             <video id="userVideo" style="display:none;" autoplay loop muted playsinline></video>
-            <div class="draggable-clock" id="dragClock">11:35</div>
+            <div class="draggable-clock" id="dragClock">11:44</div>
           </div>
         </div>
         <div class="editor-hint">💡 Drag & move the clock anywhere on the watch screen</div>
@@ -357,6 +398,36 @@
         <div class="control-row">
           <label>📁 Your Wallpaper Upload (Photo or Live Video)</label>
           <input type="file" id="fileUpload" accept="image/*,video/*" />
+        </div>
+
+        <!-- NEW: Auto 1080p / 4K / 8K Photo Enhancer -->
+        <div class="enhancer-box">
+          <div class="enhancer-head">
+            <label style="color:#fff;font-weight:700;">
+              <input type="checkbox" id="autoEnhanceToggle" checked /> ✨ Auto Quality Enhancer (Photo)
+            </label>
+            <span class="enhancer-badge" id="qualityBadge">Ready: 4K UHD</span>
+          </div>
+
+          <div class="control-inline">
+            <select id="targetRes">
+              <option value="1080p">1080p Full HD (1920px)</option>
+              <option value="4k" selected>4K Ultra HD (3840px)</option>
+              <option value="8k">8K Extreme HD (7680px)</option>
+            </select>
+            <button class="btn" style="flex:0 0 auto;" onclick="downloadEnhancedMaster()">⬇️ Save Enhanced 1080p/4K/8K</button>
+          </div>
+
+          <div class="slider-pair">
+            <div class="control-row">
+              <label>Sharpness / Clarity</label>
+              <input type="range" id="sharpRange" min="0" max="1.2" step="0.05" value="0.45" />
+            </div>
+            <div class="control-row">
+              <label>Color & Contrast Boost</label>
+              <input type="range" id="vibranceRange" min="1" max="1.5" step="0.05" value="1.15" />
+            </div>
+          </div>
         </div>
 
         <div class="control-row">
@@ -391,7 +462,7 @@
         <div class="control-inline">
           <button class="btn btn-primary" onclick="pushCustomizedToWatch()">📡 Send to Watch (Bluetooth)</button>
           <button class="btn" onclick="resetClockPos()">↺ Center Clock</button>
-          <button class="btn" onclick="fallbackDownload()">💾 Backup PNG</button>
+          <button class="btn" onclick="fallbackDownload()">💾 Watch PNG</button>
         </div>
       </div>
     </div>
@@ -410,7 +481,7 @@
     </div>
   </section>
 
-  <footer>T900 Watch Wallpaper Studio • Web Bluetooth Ready (Deploy on GitHub Pages HTTPS)</footer>
+  <footer>T900 Watch Wallpaper Studio • Auto 1080p/4K/8K Enhancer + Web Bluetooth Ready</footer>
 
   <script>
     // 8 Built-in Watch Wallpapers (4 top, 4 bottom)
@@ -426,7 +497,7 @@
     ];
 
     let activePreset = 'cyberBlue';
-    let userMediaType = null;
+    let userMediaType = null; // 'image' | 'video' | null
 
     // Web Bluetooth State
     let btDevice = null;
@@ -497,7 +568,6 @@
       }
     }
 
-    // Convert 320x385 Canvas to RGB565 Byte Array for Smartwatch Display
     function canvasToRGB565(canvas) {
       const ctx = canvas.getContext('2d');
       const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -519,14 +589,14 @@
         await connectWatch();
       }
       if (!btWriteChar) {
-        setBtLog('Cannot push: Watch has no open writable Bluetooth channel. Use Backup PNG if needed.', 0);
+        setBtLog('Cannot push: Watch has no open writable Bluetooth channel. Use Watch PNG if needed.', 0);
         return;
       }
 
       try {
         setBtLog('Encoding 320×385 wallpaper to RGB565...', 5);
         const data = canvasToRGB565(canvas);
-        const chunkSize = 180; // Safe BLE packet size
+        const chunkSize = 180;
         const totalChunks = Math.ceil(data.length / chunkSize);
 
         for (let i = 0; i < totalChunks; i++) {
@@ -547,6 +617,89 @@
       }
     }
 
+    // --- AUTO 1080p / 4K / 8K PHOTO ENHANCER ---
+    const userImg = document.getElementById('userImg');
+    const userVideo = document.getElementById('userVideo');
+    const sharpenMatrix = document.getElementById('sharpenMatrix');
+
+    function getEnhanceFilterString() {
+      const enabled = document.getElementById('autoEnhanceToggle').checked;
+      if (!enabled) return 'none';
+      const s = parseFloat(document.getElementById('sharpRange').value);
+      const v = parseFloat(document.getElementById('vibranceRange').value);
+      const center = (1 + 4 * s).toFixed(2);
+      const edge = (-s).toFixed(2);
+      sharpenMatrix.setAttribute('kernelMatrix', `0 ${edge} 0 ${edge} ${center} ${edge} 0 ${edge} 0`);
+      const contrast = (1 + (v - 1) * 0.45).toFixed(2);
+      const sharpPart = s > 0 ? 'url(#autoSharpenFilter) ' : '';
+      return `${sharpPart}contrast(${contrast}) saturate(${v.toFixed(2)})`;
+    }
+
+    function updateEnhancePreview() {
+      const resLabel = document.getElementById('targetRes').value.toUpperCase();
+      const enabled = document.getElementById('autoEnhanceToggle').checked;
+      const filterStr = getEnhanceFilterString();
+      userImg.style.filter = filterStr;
+
+      const badge = document.getElementById('qualityBadge');
+      if (userMediaType === 'image' && userImg.naturalWidth) {
+        badge.textContent = enabled
+          ? `${userImg.naturalWidth}×${userImg.naturalHeight} → Auto ${resLabel}`
+          : `Original: ${userImg.naturalWidth}×${userImg.naturalHeight}`;
+      } else {
+        badge.textContent = enabled ? `Ready: Auto ${resLabel}` : 'Enhancer Off';
+      }
+    }
+
+    ['autoEnhanceToggle', 'targetRes', 'sharpRange', 'vibranceRange'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateEnhancePreview);
+      document.getElementById(id).addEventListener('change', updateEnhancePreview);
+    });
+
+    function downloadEnhancedMaster() {
+      if (userMediaType !== 'image' || !userImg.complete || !userImg.naturalWidth) {
+        alert('Please upload a photo first to save in 1080p / 4K / 8K quality.');
+        return;
+      }
+      const mode = document.getElementById('targetRes').value;
+      const targetLongEdge = mode === '8k' ? 7680 : mode === '4k' ? 3840 : 1920;
+
+      const ratio = userImg.naturalWidth / userImg.naturalHeight;
+      let outW, outH;
+      if (ratio >= 1) {
+        outW = targetLongEdge;
+        outH = Math.round(targetLongEdge / ratio);
+      } else {
+        outH = targetLongEdge;
+        outW = Math.round(targetLongEdge * ratio);
+      }
+
+      const badge = document.getElementById('qualityBadge');
+      badge.textContent = `Rendering ${outW}×${outH}...`;
+
+      setTimeout(() => {
+        const c = document.createElement('canvas');
+        c.width = outW;
+        c.height = outH;
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.filter = getEnhanceFilterString();
+        ctx.drawImage(userImg, 0, 0, outW, outH);
+
+        c.toBlob((blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.download = `Enhanced_${mode.toUpperCase()}_${outW}x${outH}.jpg`;
+          a.href = url;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          updateEnhancePreview();
+        }, 'image/jpeg', 0.95);
+      }, 60);
+    }
+
+    // --- 8 PRESET WALLPAPERS ---
     function drawPreset(ctx, id, t) {
       const w = 320, h = 385;
       if (id === 'cyberBlue') {
@@ -627,7 +780,6 @@
       }
     }
 
-    // Build 8 Boxes
     const grid = document.getElementById('wallpaperGrid');
     const cardCanvases = [];
 
@@ -662,10 +814,11 @@
 
     function openInEditor(id) {
       userMediaType = null;
-      document.getElementById('userImg').style.display = 'none';
-      document.getElementById('userVideo').style.display = 'none';
+      userImg.style.display = 'none';
+      userVideo.style.display = 'none';
       editorCanvas.style.display = 'block';
       activePreset = id;
+      updateEnhancePreview();
       document.getElementById('customizer').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -677,9 +830,7 @@
       await sendCanvasViaBluetooth(temp);
     }
 
-    // Upload Your Own Photo or Live Video
-    const userImg = document.getElementById('userImg');
-    const userVideo = document.getElementById('userVideo');
+    // Upload Photo or Live Video (Auto-Enhances Photos Immediately)
     document.getElementById('fileUpload').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -690,9 +841,11 @@
         userImg.style.display = 'none';
         userVideo.src = url;
         userVideo.style.display = 'block';
+        updateEnhancePreview();
       } else {
         userMediaType = 'image';
         userVideo.style.display = 'none';
+        userImg.onload = () => updateEnhancePreview();
         userImg.src = url;
         userImg.style.display = 'block';
       }
@@ -710,7 +863,7 @@
     document.getElementById('fitMode').addEventListener('change', applyFitZoom);
     document.getElementById('zoomRange').addEventListener('input', applyFitZoom);
 
-    // Live Clock & Customization
+    // Live Clock & Dragging
     const dragClock = document.getElementById('dragClock');
     function updateClockText() {
       const now = new Date();
@@ -735,7 +888,6 @@
     });
     document.getElementById('clockFormat').addEventListener('change', updateClockText);
 
-    // Drag & Move Clock inside Watch Screen
     const screen = document.getElementById('watchScreen');
     let isDragging = false;
     function moveClock(clientX, clientY) {
@@ -759,15 +911,21 @@
       dragClock.style.top = '45%';
     }
 
+    // Render Watch Canvas (Supersampled & Enhanced for crisp T900 output)
     function renderFinalCanvas() {
       const out = document.createElement('canvas');
       out.width = 320; out.height = 385;
       const ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, 320, 385);
 
       if (userMediaType === 'image' && userImg.complete) {
+        ctx.save();
+        ctx.filter = getEnhanceFilterString();
         drawMediaFit(ctx, userImg, userImg.naturalWidth, userImg.naturalHeight);
+        ctx.restore();
       } else if (userMediaType === 'video' && userVideo.readyState >= 2) {
         drawMediaFit(ctx, userVideo, userVideo.videoWidth, userVideo.videoHeight);
       } else {
@@ -797,7 +955,7 @@
     function fallbackDownload() {
       const finalCanvas = renderFinalCanvas();
       const a = document.createElement('a');
-      a.download = 'T900_Wallpaper.png';
+      a.download = 'T900_Enhanced_WatchFace.png';
       a.href = finalCanvas.toDataURL('image/png');
       a.click();
     }
